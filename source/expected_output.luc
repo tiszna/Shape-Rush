@@ -1,0 +1,26 @@
+module expected_output (
+    input clk,
+    input rst,
+    input shape1_colour[2],    // from shape_store.shape1_colour
+    input shape1_type[2],      // from shape_store.shape1_type
+    input shape2_colour[2],    // from shape_store.shape2_colour
+    input shape2_type[2],      // from shape_store.shape2_type
+    output answer[2]
+) {
+    sig same_shape
+    sig same_colour
+
+    always {
+        same_shape  = ~|(shape1_type ^ shape2_type)
+        same_colour = ~|(shape1_colour ^ shape2_colour)
+
+        answer = 2b00
+
+        case (c{same_colour, same_shape}) {
+            2b10: answer = 2b00     // SAME COLOUR ONLY (BTN 0) BLUE
+            2b01: answer = 2b01     // SAME shape ONLY (BTN 1) RED
+            2b11: answer = 2b10     // BOTH SAME (BTN 2) YELLOW
+            2b00: answer = 2b11     // NEITHER (BTN 3) WHITE
+        }
+    }
+}

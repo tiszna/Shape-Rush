@@ -1,0 +1,38 @@
+module shifter (
+    input a[32],
+    input b[5],
+    input alufn[6],
+    output shift[32]
+) {
+
+    left_shifter shl_unit
+    left_shifter shr_unit
+    
+    bit_reverse reverse_in
+    bit_reverse reverse_out
+
+    always {
+        // SHL: shift left, pad with 0
+        shl_unit.a   = a
+        shl_unit.b   = b
+        shl_unit.pad = 0
+
+        // SHR / SRA: reverse input, left-shift, reverse output 
+        // pad = 0 for SHR, pad = sign bit (a[31]) for SRA
+        reverse_in.in  = a
+        shr_unit.a     = reverse_in.reversed
+        shr_unit.b     = b
+        shr_unit.pad   = alufn[1] & a[31]  // alufn[1]=1 only for SRA
+
+        reverse_out.in = shr_unit.shl
+
+        // Output selection
+        // alufn[0]=0 -> left shift (SHL)
+        // alufn[0]=1 -> right shift (SHR or SRA)
+        case (alufn[0]) {
+            0: shift = shl_unit.shl
+            1: shift = reverse_out.reversed
+            default: shift = 0
+        }
+    } 
+}

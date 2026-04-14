@@ -1,0 +1,73 @@
+module datapath (
+    input clk,
+    input rst,
+    
+    input ra1[3],
+    input ra2[3],
+    input wa[3],
+    input we,
+    input alufn[6],
+    input bsel[2],
+    input wdsel[2],
+    input expect_val[2],
+    input btn_val[2],
+    input asel,
+    
+    output r0_data[32],
+    output r1_data[32],
+    output r6_data[32],
+    output comparison
+) {
+    regfile rf(.clk(clk), .rst(rst))
+    alu alu_unit
+    
+    sig a_input[32]
+    sig b_input[32]
+    sig alu_out[32]
+    sig wd[32]
+    
+    always {
+        rf.ra1 = ra1
+        rf.ra2 = ra2
+        
+        // A input
+        if (asel) {
+            a_input = c{30b0, expect_val}
+        } else {
+            a_input = rf.rd1
+        }
+        
+        // B input
+        case (bsel) {
+            2b00: b_input = rf.rd2
+            2b01: b_input = 32h00000005     // +5 for score increment
+            2b10: b_input = c{30b0, btn_val}
+            2b11: b_input = 32h00000000     // explicit zero for pass-through copy
+            default: b_input = rf.rd2
+        }
+        
+        alu_unit.a = a_input
+        alu_unit.b = b_input
+        alu_unit.alufn = alufn
+        alu_out = alu_unit.out
+        
+        // writeback mux
+        case (wdsel) {
+            2b00: wd = 32h00000000          // score reset
+            2b01: wd = 32h00000060          // timer init if ever needed
+            2b10: wd = c{30b0, expect_val}
+            2b11: wd = alu_out
+            default: wd = alu_out
+        }
+        
+        rf.wa = wa
+        rf.we = we
+        rf.wd = wd
+        
+        r0_data = rf.r0_data
+        r1_data = rf.r1_data
+        r6_data = rf.r6_data
+        
+        comparison = rf.r7_data[0]
+    }
+}

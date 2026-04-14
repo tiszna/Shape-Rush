@@ -1,0 +1,246 @@
+module tm1637_byte_tx (
+    input clk,
+    input rst,
+
+    input start,          // 1-cycle pulse
+    input byte_in[8],     // sent LSB first
+    input send_stop,      // 1 = generate STOP after ACK
+
+    output busy,
+    output ack_ok,
+
+    inout tm_clk,
+    inout tm_dio
+) {
+
+    const HALF_TICKS = 500  // for 100 MHz clk -> about 100 kHz TM1637 clock
+
+    enum State {
+        IDLE,
+
+        START_0,
+        START_1,
+
+        BIT_SETUP,
+        BIT_HIGH,
+        BIT_LOW,
+
+        ACK_SETUP,
+        ACK_HIGH,
+        ACK_LOW,
+
+        STOP_0,
+        STOP_1,
+        STOP_2,
+
+        DONE
+    }
+
+    dff state[$width(State)](.clk(clk), .rst(rst))
+    dff timer[16](.clk(clk), .rst(rst))
+    dff bit_idx[3](.clk(clk), .rst(rst))
+    dff shreg[8](.clk(clk), .rst(rst))
+    dff busy_r(.clk    (clk), .rst(rst))
+    dff ack_r(.clk(clk), .rst(rst))
+
+    sig phase_done
+    sig dio_sample
+
+    always {
+        state.d = state.q
+        timer.d = timer.q
+        bit_idx.d = bit_idx.q
+        shreg.d = shreg.q
+        busy_r.d = busy_r.q
+        ack_r.d = ack_r.q
+
+        phase_done = (timer.q == HALF_TICKS - 1)
+        dio_sample = tm_dio
+
+        // default: release both lines
+        // in Lucid v2, writing bz releases an inout pin
+        tm_clk = bz
+        tm_dio = bz
+
+        busy = busy_r.q
+        ack_ok = ack_r.q
+
+        case (state.q) {
+
+            State.IDLE:
+                timer.d = 0
+                busy_r.d = 0
+
+                if (start) {
+                    shreg.d = byte_in
+                    bit_idx.d = 0
+                    ack_r.d = 0
+                    busy_r.d = 1
+                    state.d = State.START_0
+                }
+
+            State.START_0:
+                // both released high briefly
+                tm_clk = bz
+                tm_dio = bz
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.START_1
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.START_1:
+                // START = DIO high->low while CLK high
+                tm_clk = bz
+                tm_dio = 0
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.BIT_SETUP
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.BIT_SETUP:
+                // CLK low, put next data bit on DIO
+                tm_clk = 0
+
+                if (shreg.q[0] == 0) {
+                    tm_dio = 0
+                } else {
+                    tm_dio = bz
+                }
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.BIT_HIGH
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.BIT_HIGH:
+                // CLK high, TM1637 samples data
+                tm_clk = bz
+
+                if (shreg.q[0] == 0) {
+                    tm_dio = 0
+                } else {
+                    tm_dio = bz
+                }
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.BIT_LOW
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.BIT_LOW:
+                tm_clk = 0
+
+                if (shreg.q[0] == 0) {
+                    tm_dio = 0
+                } else {
+                    tm_dio = bz
+                }
+
+                if (phase_done) {
+                    timer.d = 0
+
+                    if (bit_idx.q == 7) {
+                        state.d = State.ACK_SETUP
+                    } else {
+                        bit_idx.d = bit_idx.q + 1
+                        shreg.d = c{1b0, shreg.q[7:1]}
+                        state.d = State.BIT_SETUP
+                    }
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.ACK_SETUP:
+                // release DIO so TM1637 can pull it low for ACK
+                tm_clk = 0
+                tm_dio = bz
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.ACK_HIGH
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.ACK_HIGH:
+                // 9th clock high, sample ACK
+                tm_clk = bz
+                tm_dio = bz
+
+                if (phase_done) {
+                    ack_r.d = !dio_sample   // ACK is active low
+                    timer.d = 0
+                    state.d = State.ACK_LOW
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.ACK_LOW:
+                tm_clk = 0
+                tm_dio = bz
+
+                if (phase_done) {
+                    timer.d = 0
+                    if (send_stop) {
+                        state.d = State.STOP_0
+                    } else {
+                        state.d = State.DONE
+                    }
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.STOP_0:
+                // ensure CLK low, DIO low
+                tm_clk = 0
+                tm_dio = 0
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.STOP_1
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.STOP_1:
+                // raise CLK while DIO stays low
+                tm_clk = bz
+                tm_dio = 0
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.STOP_2
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.STOP_2:
+                // STOP = DIO low->high while CLK high
+                tm_clk = bz
+                tm_dio = bz
+
+                if (phase_done) {
+                    timer.d = 0
+                    state.d = State.DONE
+                } else {
+                    timer.d = timer.q + 1
+                }
+
+            State.DONE:
+                tm_clk = bz
+                tm_dio = bz
+                busy_r.d = 0
+                state.d = State.IDLE
+        }
+    }
+}

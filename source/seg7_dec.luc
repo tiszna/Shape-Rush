@@ -1,0 +1,27 @@
+module seg7_dec (
+    input value[4],
+    input dp,
+    output seg[8]
+) {
+    always {
+        seg = 8h00
+
+        case (value) {
+            4h0: seg = 8h3F
+            4h1: seg = 8h06
+            4h2: seg = 8h5B
+            4h3: seg = 8h4F
+            4h4: seg = 8h66
+            4h5: seg = 8h6D
+            4h6: seg = 8h7D
+            4h7: seg = 8h07
+            4h8: seg = 8h7F
+            4h9: seg = 8h6F
+            default: seg = 8h00
+        }
+
+        if (dp) {
+            seg[7] = 1
+        }
+    }
+}

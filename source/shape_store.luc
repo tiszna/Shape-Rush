@@ -1,0 +1,51 @@
+module shape_store (
+    input clk, 
+    input rst,  
+    input store_shape1, // high for 1 clk cycle to latch shape1
+    input store_shape2, // high for 1 clk cycle to latch shape2
+    input copy_shape2_to_shape1,
+    output shape1_out[4],
+    output shape2_out[4],
+    output shape1_colour[2],
+    output shape1_type[2],
+    output shape2_colour[2],
+    output shape2_type[2]
+    
+) {
+    dff shape1[4](.clk(clk), .rst(rst))
+    dff shape2[4](.clk(clk), .rst(rst))
+    
+    dff seed[32](.clk(clk), .rst(rst))
+    pn_gen pn(.clk(clk), .rst(rst))
+    
+    always {
+        seed.d = seed.q + 1
+        
+        pn.next = 1
+        pn.seed = seed.q
+        
+        shape1.d = shape1.q
+        shape2.d = shape2.q
+        
+        if (store_shape1) {
+            shape1.d = pn.num[3:0] // lower bits
+        }
+        
+        if (store_shape2) {
+            shape2.d = pn.num[7:4] // next 4 bits
+        }
+        
+        if (copy_shape2_to_shape1) {
+            shape1.d = shape2.q
+        }
+        
+        shape1_out = shape1.q
+        shape2_out = shape2.q
+        
+        shape1_colour = shape1.q[3:2]
+        shape1_type   = shape1.q[1:0]
+        shape2_colour = shape2.q[3:2]
+        shape2_type   = shape2.q[1:0]
+ 
+    }
+}

@@ -1,0 +1,29 @@
+module mux_4 #(
+    SIZE = 32 : SIZE > 0
+)(
+    input s0[SIZE],      // A
+    input s1[SIZE],      // B
+    input in[SIZE][4],   // per-bit 4 control bits (often one-hot)
+    output out[SIZE]
+) {
+    always {
+        repeat(i, SIZE) {
+            // 4 boolean candidates
+            sig andv
+            sig orv
+            sig xorv
+            sig notv
+
+            andv = s0[i] & s1[i]
+            orv  = s0[i] | s1[i]
+            xorv = s0[i] ^ s1[i]
+            notv = ~s0[i]
+
+            // select using in[i][0..3]
+            out[i] = (in[i][0] & andv) |
+                     (in[i][1] & orv)  |
+                     (in[i][2] & xorv) |
+                     (in[i][3] & notv)
+        }
+    }
+}

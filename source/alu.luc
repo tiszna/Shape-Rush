@@ -1,0 +1,77 @@
+module alu (
+    input a[32],
+    input b[32],
+    input alufn[6],
+    output out[32],
+    output z,
+    output v,
+    output n
+) {
+    // 32 instances of each mux for bitwise selection
+    mux2to1 m2[32]
+    mux4to1 m4[32]
+    
+    // Sub-modules
+    adder adder1(#SIZE(32))
+    compare compare1
+    boolean boolean1
+    shifter shifter1
+    multiplier mult1
+    
+    always {
+        // ADDER
+        adder1.a = a
+        adder1.b = b
+        adder1.alufn0 = alufn[0]
+        
+        // Export Z, V, N flags from the adder logic
+        z = adder1.z
+        v = adder1.v
+        n = adder1.n
+        
+        // COMPARE 
+        compare1.z = adder1.z
+        compare1.v = adder1.v
+        compare1.n = adder1.n
+        compare1.alufn = alufn
+        
+        // BOOLEAN
+        boolean1.a = a
+        boolean1.b = b
+        boolean1.alufn = alufn
+        
+        // SHIFTER 
+        shifter1.a = a
+        shifter1.b = b[4:0] // Shifting 32 bits only requires 5 bits (2^5=32)
+        shifter1.alufn = alufn
+        
+        // MULTIPLIER 
+        mult1.a = a
+        mult1.b = b
+        
+        // MUX Hierarchy for Output Selection
+        
+        // M2 selects between ADDER (0) and MULTIPLIER (1) using alufn[1]
+        m2.data0 = adder1.s
+        
+        // USE OPERATOR FOR SIMULATION SPEED:
+        if ($is_sim()) {
+            m2.data1 = a * b 
+        } else {
+            m2.data1 = mult1.mul 
+        }
+        
+        m2.s = 32x{alufn[1]} // Pass alufn[1] to all 32 muxes
+        
+        // M4 selects the final output based on alufn[5:4]
+        m4.data0 = m2.y                    // 00 -> Adder/Multiplier
+        m4.data1 = boolean1.bool           // 01 -> Boolean
+        m4.data2 = shifter1.shift          // 10 -> Shifter
+        m4.data3 = c{31b0, compare1.cmp}   // 11 -> Compare (LSB only)
+        
+        m4.s1 = 32x{alufn[5]} 
+        m4.s0 = 32x{alufn[4]} 
+        
+        out = m4.y
+    }
+}

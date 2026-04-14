@@ -1,0 +1,51 @@
+
+module adder #(
+    SIZE ~ 32 : SIZE > 1
+)(
+    input a[SIZE],
+    input b[SIZE],
+    input alufn0,
+    output s[SIZE],
+    output z,
+    output v,
+    output n
+) {
+    
+    rca rca
+    sig xb[SIZE]
+    mux2to1 m[5]
+    
+    always {
+        xb = b ^ SIZEx{alufn0}
+        
+        rca.a = a
+        rca.b = xb
+        rca.cin = alufn0
+        
+        s = rca.s
+        z = ~|rca.s // z == 1 if s is 0
+        
+        m.data0[0] = 0
+        m.data1[0] = xb[SIZE-1]
+        m.s[0] = a[SIZE-1]
+        
+        m.data0[1] = 0
+        m.data1[1] = m.y[0]
+        m.s[1] = ~rca.s[SIZE-1]
+        
+        m.data0[2] = 0
+        m.data1[2] = ~a[SIZE-1]
+        m.s[2] = ~xb[SIZE-1]
+        
+        m.data0[3] = 0
+        m.data1[3] = m.y[2]
+        m.s[3] = rca.s[SIZE-1]
+        
+        m.data0[4] = m.y[3]
+        m.data1[4] = 1
+        m.s[4] = m.y[1]
+        v = m.y[4]
+        //v = (a[SIZE-1] & xb[SIZE-1] & !rca.s[SIZE-1]) | (!a[SIZE-1] & !xb[SIZE-1] & rca.s[SIZE-1])
+        n = rca.s[SIZE-1]
+    }
+}

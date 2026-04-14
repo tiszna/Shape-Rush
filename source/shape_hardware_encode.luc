@@ -1,0 +1,141 @@
+module shape_hardware_encode (
+    input x_req[6],
+    input y_req[4],
+    input shape_type[2],
+    input shape_colour[2],
+    output pix[6]
+) {
+    sig abs_dx[6]
+    sig abs_dy_top[5]
+    sig abs_dy_bot[5]
+
+    sig y_top[5]
+    sig y_bot[6]
+
+    sig dx2[12]
+    sig dy2_top[12]
+    sig dy2_bot[12]
+    sig dist2_top[13]
+    sig dist2_bot[13]
+
+    sig tri_w_top[4]
+    sig tri_w_bot[4]
+
+    sig top_on
+    sig bot_on
+
+    
+    always {
+        pix = b000000
+        top_on = 0
+        bot_on = 0
+        tri_w_top = 0
+        tri_w_bot = 0
+
+        // center x = 31
+        if (x_req >= 31) {
+            abs_dx = x_req - 31
+        } else {
+            abs_dx = 31 - x_req
+        }
+
+        // full-screen y coordinates
+        y_top = y_req
+        y_bot = y_req + 16
+
+        // distance from vertical center y = 16
+        abs_dy_top = 16 - y_top
+        abs_dy_bot = y_bot - 16
+
+        // circle helper
+        dx2 = abs_dx * abs_dx
+        dy2_top = abs_dy_top * abs_dy_top
+        dy2_bot = abs_dy_bot * abs_dy_bot
+        dist2_top = dx2 + dy2_top
+        dist2_bot = dx2 + dy2_bot
+
+        // SHAPE RENDERING
+        case (shape_type) {
+            2b00:
+                if (x_req >= 23 && x_req <= 39 && y_req >= 8 && y_req <= 15) {
+                    top_on = 1
+                }
+
+                if (x_req >= 23 && x_req <= 39 && y_req >= 0 && y_req <= 7) {
+                    bot_on = 1
+                }
+
+            2b01:
+                if (y_top >= 8 && y_top <= 15) {
+                    tri_w_top = (y_top - 8) / 2
+                    if (abs_dx <= tri_w_top) {
+                        top_on = 1
+                    }
+                }
+
+                if (y_bot >= 16 && y_bot <= 23) {
+                    tri_w_bot = (y_bot - 8) / 2
+                    if (abs_dx <= tri_w_bot) {
+                        bot_on = 1
+                    }
+                }
+
+            2b10:
+                if (abs_dx + abs_dy_top <= 7) {
+                    top_on = 1
+                }
+
+                if (abs_dx + abs_dy_bot <= 7) {
+                    bot_on = 1
+                }
+
+            2b11:
+                if (dist2_top <= 49) {
+                    top_on = 1
+                }
+
+                if (dist2_bot <= 49) {
+                    bot_on = 1
+                }
+        }
+
+        // COLOUR RENDERING
+        case (shape_colour) {
+            2b00:  // red
+                if (top_on) {
+                    pix[0] = 1
+                }
+                if (bot_on) {
+                    pix[3] = 1
+                }
+
+            2b01:  // green
+                if (top_on) {
+                    pix[1] = 1
+                }
+                if (bot_on) {
+                    pix[4] = 1
+                }
+
+            2b10:  // cyan
+                if (top_on) {
+                    pix[1] = 1
+                    pix[2] = 1
+                }
+                if (bot_on) {
+                    pix[4] = 1
+                    pix[5] = 1
+                }
+
+            2b11:  // yellow
+                if (top_on) {
+                    pix[0] = 1
+                    pix[1] = 1
+                }
+                if (bot_on) {
+                    pix[3] = 1
+                    pix[4] = 1
+                }
+        }
+    }
+}

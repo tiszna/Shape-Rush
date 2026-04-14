@@ -1,0 +1,1675 @@
+
+*** Running vivado
+    with args -log alchitry_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source alchitry_top.tcl -notrace
+
+
+ECHO is off.
+ECHO is off.
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source alchitry_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 463.055 ; gain = 183.340
+Command: link_design -top alchitry_top -part xc7a35tftg256-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7a35tftg256-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.071 . Memory (MB): peak = 858.430 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1527 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2023.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [C:/Users/user/Documents/alchitry/my_alu_3/build/constraint/alchitry.xdc]
+INFO: [Timing 38-35] Done setting XDC timing constraints. [C:/Users/user/Documents/alchitry/my_alu_3/build/constraint/alchitry.xdc:5]
+get_clocks: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1574.980 ; gain = 577.461
+Finished Parsing XDC File [C:/Users/user/Documents/alchitry/my_alu_3/build/constraint/alchitry.xdc]
+Parsing XDC File [C:/Users/user/Documents/alchitry/my_alu_3/build/constraint/au_props.xdc]
+Finished Parsing XDC File [C:/Users/user/Documents/alchitry/my_alu_3/build/constraint/au_props.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1574.980 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+The system cannot find the path specified.
+8 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1574.980 ; gain = 1111.926
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors, 6 Warnings
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.851 . Memory (MB): peak = 1574.980 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.296 . Memory (MB): peak = 1593.883 ; gain = 18.902
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 1 Initialization | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.257 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.277 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: 105f211e5
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.279 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 20b2fb601
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.427 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Retarget | Checksum: 20b2fb601
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 1 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 1b44b0e1d
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.535 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Constant propagation | Checksum: 1b44b0e1d
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 1f24cc998
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.684 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Sweep | Checksum: 1f24cc998
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 1f24cc998
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.796 . Memory (MB): peak = 1947.066 ; gain = 0.000
+BUFG optimization | Checksum: 1f24cc998
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 1f24cc998
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.804 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Shift Register Optimization | Checksum: 1f24cc998
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 1f24cc998
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.835 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Post Processing Netlist | Checksum: 1f24cc998
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 9 Finalization | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               1  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1947.066 ; gain = 0.000
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 1197b6a5d
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1947.066 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+26 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1947.066 ; gain = 372.086
+INFO: [runtcl-4] Executing : report_drc -file alchitry_top_drc_opted.rpt -pb alchitry_top_drc_opted.pb -rpx alchitry_top_drc_opted.rpx
+Command: report_drc -file alchitry_top_drc_opted.rpt -pb alchitry_top_drc_opted.pb -rpx alchitry_top_drc_opted.rpx
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Users/user/.Xilinx/Vivado/2023.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.031 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.049 . Memory (MB): peak = 1947.066 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors, 6 Warnings
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 993d8faa
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 127ff4ef4
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.689 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1dcce8ed6
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1dcce8ed6
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: 1dcce8ed6
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 1d31f85e7
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 18e7b9fc0
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 18e7b9fc0
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2.4 Global Placement Core
+
+Phase 2.4.1 UpdateTiming Before Physical Synthesis
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: 15f27d116
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:14 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 2.4.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 242 LUTNM shape to break, 33 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 19, two critical 223, total 242, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 257 nets or LUTs. Breaked 242 LUTs, combined 15 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |          242  |             15  |                   257  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |          242  |             15  |                   257  |           0  |           9  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 1d7e31af0
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:15 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 2.4 Global Placement Core | Checksum: 19ccc0b58
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:15 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 19ccc0b58
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:15 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 16cce612c
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:16 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1e1fbc7fe
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 1fe19bd7b
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 1388704b8
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 1c54c95ee
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:25 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 25e9f68c5
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:28 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 22bac2a73
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:28 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 1d6a0dac4
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:28 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: 1ab7bc935
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:40 . Memory (MB): peak = 1947.066 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: 1ab7bc935
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:41 . Memory (MB): peak = 1947.066 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 10542e727
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-23.273 | TNS=-895.753 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1568b773a
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.202 . Memory (MB): peak = 1965.891 ; gain = 0.000
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1568b773a
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.323 . Memory (MB): peak = 1965.891 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 10542e727
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:42 . Memory (MB): peak = 1965.891 ; gain = 18.824
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=-20.330. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: e2c732b2
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+Phase 4.1 Post Commit Optimization | Checksum: e2c732b2
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: e2c732b2
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                2x2|
+|___________|___________________|___________________|
+|      South|                1x1|                4x4|
+|___________|___________________|___________________|
+|       East|                1x1|                1x1|
+|___________|___________________|___________________|
+|       West|                1x1|                1x1|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: e2c732b2
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+Phase 4.3 Placer Reporting | Checksum: e2c732b2
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1985.262 ; gain = 0.000
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 1441eae6c
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+Ending Placer Task | Checksum: 1040afd2d
+
+Time (s): cpu = 00:01:01 ; elapsed = 00:00:53 . Memory (MB): peak = 1985.262 ; gain = 38.195
+71 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:01:02 ; elapsed = 00:00:54 . Memory (MB): peak = 1985.262 ; gain = 38.195
+INFO: [runtcl-4] Executing : report_io -file alchitry_top_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.040 . Memory (MB): peak = 1988.027 ; gain = 2.766
+INFO: [runtcl-4] Executing : report_utilization -file alchitry_top_utilization_placed.rpt -pb alchitry_top_utilization_placed.pb
+INFO: [runtcl-4] Executing : report_control_sets -verbose -file alchitry_top_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1988.027 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.041 . Memory (MB): peak = 2006.895 ; gain = 0.965
+Wrote PlaceDB: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.647 . Memory (MB): peak = 2006.895 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2006.895 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.026 . Memory (MB): peak = 2006.895 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 2006.895 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2006.895 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.714 . Memory (MB): peak = 2006.895 ; gain = 0.965
+INFO: [Common 17-1381] The checkpoint 'C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.968 . Memory (MB): peak = 2021.422 ; gain = 14.527
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 2.00s |  WALL: 1.05s
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2021.422 ; gain = 0.000
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.330 | TNS=-824.116 |
+Phase 1 Physical Synthesis Initialization | Checksum: d8fffa4e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.798 . Memory (MB): peak = 2023.984 ; gain = 2.562
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.330 | TNS=-824.116 |
+
+Phase 2 DSP Register Optimization
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Phase 2 DSP Register Optimization | Checksum: d8fffa4e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.825 . Memory (MB): peak = 2023.984 ; gain = 2.562
+
+Phase 3 Critical Path Optimization
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.330 | TNS=-824.116 |
+INFO: [Physopt 32-663] Processed net my_datapath/rf/D_regs_q_reg_n_0_[6][31].  Re-placed instance my_datapath/rf/D_regs_q_reg[6][31]
+INFO: [Physopt 32-735] Processed net my_datapath/rf/D_regs_q_reg_n_0_[6][31]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.198 | TNS=-823.984 |
+INFO: [Physopt 32-702] Processed net my_datapath/rf/D_regs_q_reg_n_0_[6][31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net my_fsm/D_state_q[0]. Replicated 4 times.
+INFO: [Physopt 32-735] Processed net my_fsm/D_state_q[0]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.189 | TNS=-823.271 |
+INFO: [Physopt 32-81] Processed net my_fsm/D_state_q[3]. Replicated 4 times.
+INFO: [Physopt 32-735] Processed net my_fsm/D_state_q[3]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.166 | TNS=-823.023 |
+INFO: [Physopt 32-81] Processed net my_fsm/D_state_q[0]_repN. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net my_fsm/D_state_q[0]_repN. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.162 | TNS=-822.702 |
+INFO: [Physopt 32-81] Processed net my_fsm/D_state_q[0]_repN_4. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net my_fsm/D_state_q[0]_repN_4. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.159 | TNS=-822.638 |
+INFO: [Physopt 32-81] Processed net my_fsm/D_state_q[0]_repN_5. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net my_fsm/D_state_q[0]_repN_5. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.157 | TNS=-822.426 |
+INFO: [Physopt 32-81] Processed net my_fsm/Q[1]. Replicated 4 times.
+INFO: [Physopt 32-735] Processed net my_fsm/Q[1]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.155 | TNS=-822.278 |
+INFO: [Physopt 32-601] Processed net my_fsm/D_state_q[0]_repN_6. Net driver my_fsm/FSM_sequential_D_state_q_reg[0]_replica_6 was replaced.
+INFO: [Physopt 32-735] Processed net my_fsm/D_state_q[0]_repN_6. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.152 | TNS=-822.253 |
+INFO: [Physopt 32-702] Processed net my_fsm/D_state_q[0]_repN_6. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_fsm/D[31]. Critical path length was reduced through logic transformation on cell my_fsm/D_regs_q[6][31]_i_2_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/M_fa_s_494. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-20.022 | TNS=-821.993 |
+INFO: [Physopt 32-710] Processed net my_fsm/D[31]. Critical path length was reduced through logic transformation on cell my_fsm/D_regs_q[6][31]_i_2_comp_1.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/M_fa_s_494. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.941 | TNS=-821.831 |
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/M_fa_s_494.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_6_comp_2
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/M_fa_s_494. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.846 | TNS=-821.641 |
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.806 | TNS=-821.561 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/M_fa_s_494. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/M_fa_s_494. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_6_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/D_expect_q_reg[0]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.792 | TNS=-821.537 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.695 | TNS=-821.305 |
+INFO: [Physopt 32-663] Processed net my_datapath/rf/D_regs_q_reg[0][31]_0[29].  Re-placed instance my_datapath/rf/D_regs_q_reg[0][30]
+INFO: [Physopt 32-735] Processed net my_datapath/rf/D_regs_q_reg[0][31]_0[29]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.676 | TNS=-821.135 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.666 | TNS=-820.999 |
+INFO: [Physopt 32-663] Processed net my_datapath/rf/D_regs_q_reg[6][30]_0[20].  Re-placed instance my_datapath/rf/D_regs_q_reg[6][30]
+INFO: [Physopt 32-735] Processed net my_datapath/rf/D_regs_q_reg[6][30]_0[20]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.635 | TNS=-820.968 |
+INFO: [Physopt 32-702] Processed net my_datapath/rf/D_regs_q_reg[6][30]_0[20]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_fsm/D[30]. Critical path length was reduced through logic transformation on cell my_fsm/D_regs_q[6][30]_i_1_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/D_expect_q_reg[0]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.608 | TNS=-820.014 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_12_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 12 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_7_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.557 | TNS=-819.810 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_7_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_13_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_13
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_13_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.555 | TNS=-819.742 |
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.555 | TNS=-819.742 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_19_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_96_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_23
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.547 | TNS=-819.726 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 16 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_10_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.525 | TNS=-819.682 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_12_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.524 | TNS=-819.678 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.493 | TNS=-819.616 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_19_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_19_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_119_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.486 | TNS=-819.602 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.479 | TNS=-819.588 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/M_fa_s_494. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_6_comp_3.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/D_expect_q_reg[0]_repN. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.472 | TNS=-819.574 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_13_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.461 | TNS=-819.552 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.452 | TNS=-819.534 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_10_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_98_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_98_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_14_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_123_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.448 | TNS=-819.320 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_16_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.446 | TNS=-819.316 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_7_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_7_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.443 | TNS=-819.310 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_121_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_121_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_15_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_209_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.434 | TNS=-819.292 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_13_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.430 | TNS=-819.284 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_135_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_135_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_18_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_123_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.430 | TNS=-819.286 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.416 | TNS=-819.258 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_comp_1.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.407 | TNS=-819.240 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_180_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_231_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_288_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_351_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_351_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_19_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_353_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.388 | TNS=-819.090 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_135_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_18_comp_1.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_211_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.384 | TNS=-819.076 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_331_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.377 | TNS=-819.014 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_233_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.372 | TNS=-818.857 |
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_288_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][27]_i_20_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_329_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.369 | TNS=-818.834 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_16_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_123_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_123_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_211_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_323_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_388_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_459_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_619_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 21 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_708_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.368 | TNS=-818.818 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_331_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_493_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_27
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_493_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.362 | TNS=-818.698 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_38_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.362 | TNS=-818.696 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_13_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.361 | TNS=-818.695 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_229_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_286_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_349_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.349 | TNS=-818.646 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_708_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_839_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_807_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 23 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_42_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.349 | TNS=-818.646 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 21 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_803_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.347 | TNS=-818.620 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 21 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_17_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.341 | TNS=-818.608 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_420_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_422_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_424_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.338 | TNS=-818.458 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_495_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_576_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_663_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_756_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_726_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_726_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_726_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][19]_i_12_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_922_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.338 | TNS=-818.358 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_487_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_463_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_30_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.331 | TNS=-818.330 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_623_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_746_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.322 | TNS=-818.266 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_548_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.318 | TNS=-817.970 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_467_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.315 | TNS=-817.964 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_100_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_139_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_139_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][27]_i_9_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_141_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.308 | TNS=-817.550 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_30_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.307 | TNS=-817.546 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_107_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.293 | TNS=-817.490 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_349_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_349_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][27]_i_28_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_329_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.289 | TNS=-817.464 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_17_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_17_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_17_comp.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_119_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.288 | TNS=-817.462 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_467_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.287 | TNS=-817.456 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_493_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_546_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_629_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][23]_i_26_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.284 | TNS=-817.438 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 16 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_574_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.284 | TNS=-817.382 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_107_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.283 | TNS=-817.378 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_803_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net my_datapath/alu_unit/mult1/p_942_in. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_942_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.282 | TNS=-817.370 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_665_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.280 | TNS=-817.178 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_390_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_461_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_568_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.277 | TNS=-817.160 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_661_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.274 | TNS=-817.090 |
+INFO: [Physopt 32-702] Processed net my_datapath/rf/D_regs_q_reg_n_0_[6][31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/D_state_q[0]_repN_6. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_20_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_10_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_16_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_123_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_211_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.271 | TNS=-817.078 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_211_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_266_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.261 | TNS=-817.010 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_19_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 28 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_135_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.253 | TNS=-816.994 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_98_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_137_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_125_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][27]_i_16_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.252 | TNS=-816.868 |
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_comp_1
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.247 | TNS=-816.858 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_266_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_414_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_392_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_463_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_30_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_627_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_716_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.245 | TNS=-816.850 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_542_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.244 | TNS=-816.846 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_416_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_491_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_572_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_574_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_35
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_574_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.242 | TNS=-816.742 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_229_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_286_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_288_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.231 | TNS=-816.654 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_288_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_351_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_331_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.226 | TNS=-816.614 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_331_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_493_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_546_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_629_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_813_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.225 | TNS=-816.602 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_720_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.223 | TNS=-816.498 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_625_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_46_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.223 | TNS=-816.490 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.219 | TNS=-816.482 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_542_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.217 | TNS=-816.474 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_623_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_714_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.215 | TNS=-816.466 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_716_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.213 | TNS=-816.458 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][23]_i_26_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_851_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_956_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_922_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.208 | TNS=-816.370 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_718_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_847_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.200 | TNS=-816.338 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 16 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_574_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.195 | TNS=-816.294 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_815_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][22]_i_28_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1065_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1029_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][19]_i_21_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.192 | TNS=-816.256 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 25 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_160_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.187 | TNS=-816.246 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_853_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_855_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.183 | TNS=-815.932 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_182_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_184_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 23 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_14_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.163 | TNS=-815.664 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][19]_i_21_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1307_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1267_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_1394_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.161 | TNS=-815.652 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_817_in. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.159 | TNS=-815.640 |
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_855_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][18]_i_15_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-19.155 | TNS=-815.350 |
+INFO: [Common 17-14] Message 'Physopt 32-619' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/p_542_in. Optimization improves timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_12_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_20_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_27_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_27
+INFO: [Physopt 32-735] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_27_n_0. Optimization improves timing on the net.
+INFO: [Common 17-14] Message 'Physopt 32-735' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_542_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_716_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_813_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_916_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1061_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][16]_i_35_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_290_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_12
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_186_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_23
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_914_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1021_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 21 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 16 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_25_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1023_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 21 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_390_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_461_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_958_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1069_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1071_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1188_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1190_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1192_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1315_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1275_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1577_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 21 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1527_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1664_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1859_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_31_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_119_in_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 25 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1273_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1807_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_712_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_807_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1015_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1128_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_333_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_495_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_576_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_663_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1573_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_857_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 23 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1442_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 25 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1291_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1251_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1025_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1257_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1382_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1513_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1700_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][19]_i_33_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1813_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1718_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1247_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1503_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1690_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1694_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Common 17-14] Message 'Physopt 32-608' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_176_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_227_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_264_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_323_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1515_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_1130_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_50
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1575_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_54_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1146_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2010_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_1650_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][22]_i_48
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1809_in. Optimizations did not improve timing on the net.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 2178.477 ; gain = 0.000
+Phase 3 Critical Path Optimization | Checksum: 55b29707
+
+Time (s): cpu = 00:00:44 ; elapsed = 00:00:30 . Memory (MB): peak = 2178.477 ; gain = 157.055
+
+Phase 4 Critical Path Optimization
+INFO: [Physopt 32-702] Processed net my_datapath/rf/D_regs_q_reg_n_0_[6][31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/D_state_q[0]_repN_6. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_19_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_119_in_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_119_in_repN. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_26_comp_2.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_comp_1
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_31_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_260_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_260_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_260_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_37_comp.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_comp
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_12_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_7_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0_repN_1. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_121_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_227_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_284_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_284_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_33_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_135_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_137_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_137_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_20_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_125_in_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_125_in_repN. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][27]_i_10_comp_2.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_286_in_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_286_in_repN. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_37_comp_2.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/D_regs_q_reg[0][27]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/D_regs_q_reg[0][27]. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_4_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_17_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_119_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_26_comp_1
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_10_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_121_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_15_comp_1.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_227_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_24_comp.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_327_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_416_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_491_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_491_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_21_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_98_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_100_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_139_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_127_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_184_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_20_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][25]_i_25_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_333_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_333_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_546_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_629_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_176_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_176_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_35_comp_2.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_266_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_414_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_392_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_495_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_576_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_663_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_665_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_463_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_30_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_627_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_716_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_811_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_813_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_916_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1061_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1025_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1257_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_1428_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_67
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_comp_2
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_160_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_160_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_16_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_914_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1021_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][23]_i_38_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1382_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1515_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_1654_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_78
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_625_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_718_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1513_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_209_in_repN_1. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_264_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_264_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_34_comp_1.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_756_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_726_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_633_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_13
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_623_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_746_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_750_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_752_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_237_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_294_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_335_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_497_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_578_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][23]_i_26_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_815_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][22]_i_28_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_80_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1847_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_56_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1065_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1797_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2000_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2004_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1954_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1561_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1565_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1946_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2157_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2105_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_2324_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][17]_i_48
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_667_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_669_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_730_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][17]_i_7
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][17]_i_45_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][17]_i_45
+INFO: [Physopt 32-601] Processed net my_datapath/alu_unit/mult1/p_724_in. Net driver my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_27 was replaced.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1521_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_712_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_807_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1015_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_1015_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_43_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2165_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2169_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_1021_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][23]_i_36_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1180_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2113_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_728_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_809_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_912_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_1019_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1019_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1132_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1251_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_341_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_321_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_321_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_48_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_633_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_754_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_726_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_958_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1069_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_1069_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][19]_i_19_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1071_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1188_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1190_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1192_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1315_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-134] Processed net my_datapath/alu_unit/mult1/p_1275_in. Rewiring did not optimize the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1275_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1577_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1718_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1865_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_1867_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][9]_i_9
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1273_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1575_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1579_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1569_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1442_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_comp_2
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/p_1708_in.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][17]_i_36
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2115_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_2115_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][12]_i_29_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_n_0. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_32_comp.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_42_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_42
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_323_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_388_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2107_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2326_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2272_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2499_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2503_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2507_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2511_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2455_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_266_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][27]_i_15_comp_1.
+INFO: [Physopt 32-710] Processed net my_datapath/alu_unit/mult1/p_1513_in. Critical path length was reduced through logic transformation on cell my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_73_comp.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2630_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_64_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net my_fsm/Q[1]_repN. Replicated 2 times.
+INFO: [Physopt 32-81] Processed net my_fsm/D_state_q[3]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net my_fsm/Q[1]_repN_4. Replicated 2 times.
+INFO: [Physopt 32-663] Processed net my_fsm/Q[1]_repN_6.  Re-placed instance my_fsm/FSM_sequential_D_state_q_reg[4]_replica_6
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1444_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/Q[1]_repN_6. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/M_alu_unit_b[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/M_my_fsm_bsel[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/D[31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net clk_IBUF. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net clk. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/rf/D_regs_q_reg_n_0_[6][31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/Q[1]_repN_6. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_13_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_12_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_7_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0_repN_1. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_121_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_178_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_229_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_286_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_288_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_351_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_331_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/D_regs_q_reg[0][27].  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_4_comp
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_18_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_31_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_comp
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_30_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_19_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_96_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_98_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_100_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_139_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_127_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_184_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][31]_i_16_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_n_0.  Re-placed instance my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_11_comp_2
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_329_in_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_465_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_542_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_627_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_716_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_813_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_916_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1061_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1025_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1257_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][26]_i_20_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_493_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_574_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_661_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_633_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_754_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1382_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1561_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1023_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1136_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_280_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1515_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_914_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1021_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1027_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1565_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1521_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1180_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_811_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1019_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1132_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1251_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1507_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1644_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][30]_i_10_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][29]_i_17_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_123_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1513_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/i_/D_regs_q[6][21]_i_80_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1797_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_1946_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2157_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2107_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2326_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2272_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2499_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2503_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2507_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2511_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2455_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_2630_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_datapath/alu_unit/mult1/p_64_in. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/M_alu_unit_b[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/M_my_fsm_bsel[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net my_fsm/D[31]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net clk_IBUF. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net clk. Optimizations did not improve timing on the net.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 2630.508 ; gain = 0.000
+Phase 4 Critical Path Optimization | Checksum: e1e1f991
+
+Time (s): cpu = 00:02:03 ; elapsed = 00:01:23 . Memory (MB): peak = 2630.508 ; gain = 609.086
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2630.508 ; gain = 0.000
+INFO: [Physopt 32-603] Post Physical Optimization Timing Summary | WNS=-18.359 | TNS=-793.006 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  DSP Register   |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Critical Path  |          1.971  |         31.110  |           21  |              0  |                   290  |           0  |           2  |  00:01:22  |
+|  Total          |          1.971  |         31.110  |           21  |              0  |                   290  |           0  |           3  |  00:01:22  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2630.508 ; gain = 0.000
+Ending Physical Synthesis Task | Checksum: 1b85faa20
+
+Time (s): cpu = 00:02:03 ; elapsed = 00:01:23 . Memory (MB): peak = 2630.508 ; gain = 609.086
+INFO: [Common 17-83] Releasing license: Implementation
+880 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:02:05 ; elapsed = 00:01:25 . Memory (MB): peak = 2630.508 ; gain = 623.613
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2651.801 ; gain = 4.953
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.671 . Memory (MB): peak = 2651.801 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2651.801 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 2651.801 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 2651.801 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2651.801 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.739 . Memory (MB): peak = 2651.801 ; gain = 4.953
+INFO: [Common 17-1381] The checkpoint 'C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 897944d2 ConstDB: 0 ShapeSum: fe280fc8 RouteDB: 0
+Post Restoration Checksum: NetGraph: da0623c4 | NumContArr: 4f6e8342 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 2aec69c40
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:17 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 2aec69c40
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:17 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 2aec69c40
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:17 . Memory (MB): peak = 2741.055 ; gain = 74.152
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 1c38cb68c
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:19 . Memory (MB): peak = 2741.055 ; gain = 74.152
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-17.486| TNS=-751.387| WHS=-0.119 | THS=-11.021|
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 9939
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 9939
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 20746398a
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:20 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 3 Initial Routing
+
+Phase 3.1 Global Routing
+Phase 3.1 Global Routing | Checksum: 20746398a
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:20 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 3.2 Initial Net Routing
+Phase 3.2 Initial Net Routing | Checksum: 22a6985e9
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:21 . Memory (MB): peak = 2741.055 ; gain = 74.152
+Phase 3 Initial Routing | Checksum: 22a6985e9
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:21 . Memory (MB): peak = 2741.055 ; gain = 74.152
+INFO: [Route 35-580] Design has 10 pins with tight setup and hold constraints.
+
+The top 5 pins with tight setup and hold constraints:
+
++====================+===================+======================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                  |
++====================+===================+======================================+
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[0]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[4]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[6]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[3]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[1]/D |
++--------------------+-------------------+--------------------------------------+
+
+File with complete list of pins: tight_setup_hold_pins.txt
+
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 4395
+ Number of Nodes with overlaps = 1483
+ Number of Nodes with overlaps = 676
+ Number of Nodes with overlaps = 242
+ Number of Nodes with overlaps = 121
+ Number of Nodes with overlaps = 61
+ Number of Nodes with overlaps = 35
+ Number of Nodes with overlaps = 14
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 8
+ Number of Nodes with overlaps = 23
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-21.232| TNS=-913.422| WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 2f1fb50d1
+
+Time (s): cpu = 00:01:14 ; elapsed = 00:00:36 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 4.2 Global Iteration 1
+ Number of Nodes with overlaps = 1595
+ Number of Nodes with overlaps = 785
+ Number of Nodes with overlaps = 257
+ Number of Nodes with overlaps = 115
+ Number of Nodes with overlaps = 67
+ Number of Nodes with overlaps = 26
+ Number of Nodes with overlaps = 20
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-21.311| TNS=-913.396| WHS=N/A    | THS=N/A    |
+
+Phase 4.2 Global Iteration 1 | Checksum: 22ac426f6
+
+Time (s): cpu = 00:01:35 ; elapsed = 00:00:44 . Memory (MB): peak = 2741.055 ; gain = 74.152
+Phase 4 Rip-up And Reroute | Checksum: 22ac426f6
+
+Time (s): cpu = 00:01:35 ; elapsed = 00:00:44 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+
+Phase 5.1.1 Update Timing
+Phase 5.1.1 Update Timing | Checksum: 285e5777a
+
+Time (s): cpu = 00:01:35 ; elapsed = 00:00:44 . Memory (MB): peak = 2741.055 ; gain = 74.152
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-21.232| TNS=-908.370| WHS=N/A    | THS=N/A    |
+
+ Number of Nodes with overlaps = 0
+Phase 5.1 Delay CleanUp | Checksum: 1d7fa2e12
+
+Time (s): cpu = 00:01:38 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 1d7fa2e12
+
+Time (s): cpu = 00:01:38 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+Phase 5 Delay and Skew Optimization | Checksum: 1d7fa2e12
+
+Time (s): cpu = 00:01:38 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 224781fb9
+
+Time (s): cpu = 00:01:39 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-21.209| TNS=-898.509| WHS=0.053  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 224781fb9
+
+Time (s): cpu = 00:01:39 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+Phase 6 Post Hold Fix | Checksum: 224781fb9
+
+Time (s): cpu = 00:01:39 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 3.70278 %
+  Global Horizontal Routing Utilization  = 4.32158 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+
+--GLOBAL Congestion:
+Utilization threshold used for congestion level computation: 0.85
+Congestion Report
+North Dir 1x1 Area, Max Cong = 68.4685%, No Congested Regions.
+South Dir 1x1 Area, Max Cong = 62.1622%, No Congested Regions.
+East Dir 1x1 Area, Max Cong = 64.7059%, No Congested Regions.
+West Dir 1x1 Area, Max Cong = 80.8824%, No Congested Regions.
+
+------------------------------
+Reporting congestion hotspots
+------------------------------
+Direction: North
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 0
+Direction: South
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 0
+Direction: East
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 0
+Direction: West
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 0
+
+Phase 7 Route finalize | Checksum: 224781fb9
+
+Time (s): cpu = 00:01:39 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 224781fb9
+
+Time (s): cpu = 00:01:39 ; elapsed = 00:00:46 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: 28b7153fc
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:00:47 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Phase 10 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=-21.209| TNS=-898.509| WHS=0.053  | THS=0.000  |
+
+WARNING: [Route 35-328] Router estimated timing not met.
+Resolution: For a complete and accurate timing signoff, report_timing_summary must be run after route_design. Alternatively, route_design can be run with the -timing_summary option to enable a complete timing signoff at the end of route_design.
+Phase 10 Post Router Timing | Checksum: 28b7153fc
+
+Time (s): cpu = 00:01:41 ; elapsed = 00:00:47 . Memory (MB): peak = 2741.055 ; gain = 74.152
+INFO: [Route 35-16] Router Completed Successfully
+
+Phase 11 Post-Route Event Processing
+Phase 11 Post-Route Event Processing | Checksum: 20c61e031
+
+Time (s): cpu = 00:01:41 ; elapsed = 00:00:47 . Memory (MB): peak = 2741.055 ; gain = 74.152
+Ending Routing Task | Checksum: 20c61e031
+
+Time (s): cpu = 00:01:41 ; elapsed = 00:00:48 . Memory (MB): peak = 2741.055 ; gain = 74.152
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+899 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:01:43 ; elapsed = 00:00:49 . Memory (MB): peak = 2741.055 ; gain = 89.254
+INFO: [runtcl-4] Executing : report_drc -file alchitry_top_drc_routed.rpt -pb alchitry_top_drc_routed.pb -rpx alchitry_top_drc_routed.rpx
+Command: report_drc -file alchitry_top_drc_routed.rpt -pb alchitry_top_drc_routed.pb -rpx alchitry_top_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_drc_routed.rpt.
+report_drc completed successfully
+INFO: [runtcl-4] Executing : report_methodology -file alchitry_top_methodology_drc_routed.rpt -pb alchitry_top_methodology_drc_routed.pb -rpx alchitry_top_methodology_drc_routed.rpx
+Command: report_methodology -file alchitry_top_methodology_drc_routed.rpt -pb alchitry_top_methodology_drc_routed.pb -rpx alchitry_top_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [runtcl-4] Executing : report_power -file alchitry_top_power_routed.rpt -pb alchitry_top_power_summary_routed.pb -rpx alchitry_top_power_routed.rpx
+Command: report_power -file alchitry_top_power_routed.rpt -pb alchitry_top_power_summary_routed.pb -rpx alchitry_top_power_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+909 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [runtcl-4] Executing : report_route_status -file alchitry_top_route_status.rpt -pb alchitry_top_route_status.pb
+INFO: [runtcl-4] Executing : report_timing_summary -max_paths 10 -report_unconstrained -file alchitry_top_timing_summary_routed.rpt -pb alchitry_top_timing_summary_routed.pb -rpx alchitry_top_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+CRITICAL WARNING: [Timing 38-282] The design failed to meet the timing requirements. Please see the timing summary report for details on the timing violations.
+INFO: [runtcl-4] Executing : report_incremental_reuse -file alchitry_top_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [runtcl-4] Executing : report_clock_utilization -file alchitry_top_clock_utilization_routed.rpt
+INFO: [runtcl-4] Executing : report_bus_skew -warn_on_violation -file alchitry_top_bus_skew_routed.rpt -pb alchitry_top_bus_skew_routed.pb -rpx alchitry_top_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2741.055 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.649 . Memory (MB): peak = 2741.055 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2741.055 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.133 . Memory (MB): peak = 2741.055 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 2741.055 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2741.055 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.820 . Memory (MB): peak = 2741.055 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/user/Documents/alchitry/my_alu_3/build/vivado/my_alu_3.runs/impl_1/alchitry_top_routed.dcp' has been generated.
+Command: write_bitstream -force alchitry_top.bit -bin_file
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Bitstream compression saved 7134432 bits.
+Writing bitstream ./alchitry_top.bit...
+Writing bitstream ./alchitry_top.bin...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+14 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:18 ; elapsed = 00:00:14 . Memory (MB): peak = 2741.055 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Sat Apr 11 02:22:29 2026...

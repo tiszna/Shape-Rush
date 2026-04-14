@@ -1,0 +1,111 @@
+module timer_display (
+    input clk,
+    input rst,
+    input seconds_left[7],
+
+    inout tm_clk,
+    inout tm_dio,
+
+    output busy,
+    output ack_error
+) {
+    sig refresh
+
+    sig seg0[8]
+    sig seg1[8]
+    sig seg2[8]
+    sig seg3[8]
+
+    sig min_tens[4]
+    sig min_ones[4]
+    sig sec_tens[4]
+    sig sec_ones[4]
+
+    seg7_dec d_zero
+    seg7_dec d_one
+    seg7_dec d_two
+    seg7_dec d_three
+
+    tm1637_driver disp(
+        .tm_clk(tm_clk),
+        .tm_dio(tm_dio)
+    )
+
+    .clk(clk) {
+        dff refresh_ctr[20]
+    }
+
+    always {
+        refresh = 0
+        refresh_ctr.d = refresh_ctr.q + 1
+
+        if (rst) {
+            refresh_ctr.d = 0
+        } else if (refresh_ctr.q == 20d999999) {
+            refresh_ctr.d = 0
+            refresh = 1
+        }
+
+        min_tens = 4d0
+        min_ones = 4d0
+        sec_tens = 4d0
+        sec_ones = 4d0
+
+        if (seconds_left == 7d60) {
+            min_ones = 4d1
+            sec_tens = 4d0
+            sec_ones = 4d0
+        } else {
+            min_ones = 4d0
+
+            if (seconds_left >= 7d50) {
+                sec_tens = 4d5
+                sec_ones = seconds_left - 7d50
+            } else if (seconds_left >= 7d40) {
+                sec_tens = 4d4
+                sec_ones = seconds_left - 7d40
+            } else if (seconds_left >= 7d30) {
+                sec_tens = 4d3
+                sec_ones = seconds_left - 7d30
+            } else if (seconds_left >= 7d20) {
+                sec_tens = 4d2
+                sec_ones = seconds_left - 7d20
+            } else if (seconds_left >= 7d10) {
+                sec_tens = 4d1
+                sec_ones = seconds_left - 7d10
+            } else {
+                sec_tens = 4d0
+                sec_ones = seconds_left[3:0]
+            }
+        }
+
+        d_zero.value = min_tens
+        d_zero.dp = 0
+        seg0 = d_zero.seg
+
+        d_one.value = min_ones
+        d_one.dp = 1
+        seg1 = d_one.seg
+
+        d_two.value = sec_tens
+        d_two.dp = 0
+        seg2 = d_two.seg
+
+        d_three.value = sec_ones
+        d_three.dp = 0
+        seg3 = d_three.seg
+
+        disp.clk = clk
+        disp.rst = rst
+        disp.refresh = refresh
+        disp.display_on = 1
+        disp.brightness = 3b111
+        disp.dig0 = seg0
+        disp.dig1 = seg1
+        disp.dig2 = seg2
+        disp.dig3 = seg3
+
+        busy = disp.busy
+        ack_error = disp.ack_error
+    }
+}

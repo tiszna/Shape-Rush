@@ -1,0 +1,61 @@
+module timer (
+    input clk,
+    input rst,
+    
+    input start,          // start countdown
+    input enable,         // keep counting while high
+    input load_60,        // load 60 seconds
+
+    output seconds_left[7],
+    output timer_done,
+    output tick_1hz
+) {
+    .clk(clk) {
+        dff sec_ctr[27]
+        dff seconds[7]
+        dff started
+    }
+
+    always {
+        sec_ctr.d = sec_ctr.q
+        seconds.d = seconds.q
+        started.d = started.q
+
+        tick_1hz = 0
+
+        if (rst) {
+            sec_ctr.d = 0
+            seconds.d = 7d60
+            started.d = 0
+        } else {
+            if (load_60) {
+                sec_ctr.d = 0
+                seconds.d = 7d60
+                started.d = 0
+            } else {
+                sec_ctr.d = sec_ctr.q + 1
+                
+                // hold 60 for the first second after start
+                if (!started.q) {
+                    if (start) {
+                        started.d = 1
+                        sec_ctr.d = 0
+                    }
+                }
+                else if (enable) {
+                    if (sec_ctr.q == 27d99999999) {
+                        sec_ctr.d = 0
+                        tick_1hz = 1
+                
+                        if (seconds.q > 0) {
+                            seconds.d = seconds.q - 1
+                        }
+                    }
+                }
+            }
+        }
+
+        seconds_left = seconds.q
+        timer_done = (seconds.q == 0)
+    }
+}

@@ -1,0 +1,27 @@
+module boolean (
+    input a[32],
+    input b[32],
+    input alufn[4],
+    output bool[32]
+) {
+    mux4to1 bool_mux[32]
+    
+    always {
+        // Ai and Bi are SELECT lines
+        // alufn[3:0] are the 4 data inputs (hardcodes the operation)
+        bool_mux.s0    = a                // SELECT bit 0 = Ai
+        bool_mux.s1    = b                // SELECT bit 1 = Bi
+        
+        // Each of the 32 muxes gets the same 4 alufn bits as data inputs
+        // alufn[0] = output when Ai=0, Bi=0
+        // alufn[1] = output when Ai=1, Bi=0
+        // alufn[2] = output when Ai=0, Bi=1
+        // alufn[3] = output when Ai=1, Bi=1
+        bool_mux.data0 = 32x{alufn[0]}   // A=0, B=0
+        bool_mux.data1 = 32x{alufn[1]}   // A=1, B=0
+        bool_mux.data2 = 32x{alufn[2]}   // A=0, B=1
+        bool_mux.data3 = 32x{alufn[3]}   // A=1, B=1
+        
+        bool = bool_mux.y
+    }
+}

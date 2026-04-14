@@ -1,0 +1,55 @@
+module regfile (
+    input clk,
+    input rst,
+    
+    // read ports
+    input ra1[3],
+    input ra2[3],
+    
+    // write port
+    input wa[3],
+    input we,
+    input wd[32],
+    
+    // read outputs
+    output rd1[32],
+    output rd2[32],
+    
+    // fixed output ports for LEDs
+    output r0_data[32],    // current score
+    output r1_data[32],    // timer
+    output r6_data[32],     // high score
+    output r7_data[32]     // comparison
+) {
+    // 8 x 32-bit registers
+    // R0 = score
+    // R1 = timer
+    // R2 = shape1
+    // R3 = shape2
+    // R4 = expected output
+    // R5 = player input
+    // R6 = high score
+    // R7 = comparison result
+    dff regs[8][32](.clk(clk), .rst(rst))
+    
+    always {
+        // hold all registers by default
+        regs.d = regs.q
+        
+        // sequential write port — clocked
+        // R0 is writable (score gets written by ALU)
+        if (we) {
+            regs.d[wa] = wd
+        }
+        
+        // combinational read ports — always live
+        rd1 = regs.q[ra1]
+        rd2 = regs.q[ra2]
+        
+        // fixed output ports — always expose these regardless of ra1/ra2
+        r0_data = regs.q[0]    // score
+        r1_data = regs.q[1]    // timer
+        r6_data = regs.q[6]    // high score
+        r7_data = regs.q[7]    // comparison
+    }
+}

@@ -1,0 +1,14 @@
++====================+===================+======================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                  |
++====================+===================+======================================+
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[0]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[4]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[6]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[3]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[1]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[5]/D |
+| clk_0              | clk_0             | high_score/disp/D_tx_byte_q_reg[2]/D |
+| clk_0              | clk_0             | score/disp/D_tx_byte_q_reg[5]/D      |
+| clk_0              | clk_0             | score/disp/D_tx_byte_q_reg[4]/D      |
+| clk_0              | clk_0             | score/disp/D_tx_byte_q_reg[1]/D      |
++--------------------+-------------------+--------------------------------------+

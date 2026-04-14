@@ -1,0 +1,63 @@
+module button_inputs (
+    input clk,
+    input rst,
+
+    input btn0,
+    input btn1,
+    input btn2,
+    input btn3,
+
+    output answer[2],
+    output valid
+) {
+    sig p0
+    sig p1
+    sig p2
+    sig p3
+    sig answer_next[2]
+
+    .clk(clk) {
+        button_conditioner c0(#CLK_FREQ(1000000), .in(btn0))
+        button_conditioner c1(#CLK_FREQ(1000000), .in(btn1))
+        button_conditioner c2(#CLK_FREQ(1000000), .in(btn2))
+        button_conditioner c3(#CLK_FREQ(1000000), .in(btn3))
+
+        edge_detector e0(#RISE(1), #FALL(0))
+        edge_detector e1(#RISE(1), #FALL(0))
+        edge_detector e2(#RISE(1), #FALL(0))
+        edge_detector e3(#RISE(1), #FALL(0))
+
+        dff answer_reg[2](.rst(rst))
+    }
+
+    always {
+        answer_reg.d = answer_reg.q
+
+        e0.in = c0.out
+        e1.in = c1.out
+        e2.in = c2.out
+        e3.in = c3.out
+
+        p0 = e0.out
+        p1 = e1.out
+        p2 = e2.out
+        p3 = e3.out
+
+        valid = p0 | p1 | p2 | p3
+
+        answer_next = answer_reg.q
+
+        if (p0) {
+            answer_next = 2b00
+        } else if (p1) {
+            answer_next = 2b01
+        } else if (p2) {
+            answer_next = 2b10
+        } else if (p3) {
+            answer_next = 2b11
+        }
+
+        answer_reg.d = answer_next
+        answer = answer_next
+    }
+}

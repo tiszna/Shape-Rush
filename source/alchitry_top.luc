@@ -1,0 +1,215 @@
+module alchitry_top (
+    input clk,
+    input rst_n,
+
+    input btn_one,
+    input btn_two,
+    input btn_three,
+    input btn_four,
+    input button_reset,
+    
+    
+    inout tm_clk_1,
+    inout tm_dio_1,
+    
+    inout tm_clk_2,
+    inout tm_dio_2,
+    
+    inout tm_clk_3,
+    inout tm_dio_3,
+
+    output led[8],
+    
+    
+    input usb_rx,
+    output usb_tx,
+
+    output red_top,
+    output green_top,
+    output blue_top,
+    output red_bot,
+    output green_bot,
+    output blue_bot,
+
+    output row_a,
+    output row_b,
+    output row_c,
+    output row_d,
+
+    output hub_clk,
+    output hub_lat,
+    output hub_oe
+) {
+    sig rst
+
+    sig x_req[6]
+    sig y_req[4]
+    sig pix[6]
+    
+    sig timer_done
+    sig tick_1hz
+    sig seconds_left[7]
+
+    .clk(clk) {
+        reset_conditioner reset_cond
+
+        dff x_req_reg[6]
+        dff y_req_reg[4]
+    }
+    
+    button_conditioner reset_btn(.clk(clk), #CLK_FREQ(1000000), .in(button_reset))
+    edge_detector start_edge(.clk(clk), #RISE(1), #FALL(0))
+
+    button_inputs btns(.clk(clk), .rst(rst))
+    expected_output expectt(.clk(clk), .rst(rst))
+    shape_store store(.clk(clk), .rst(rst))
+    shape_hardware_encode renderer
+    
+    rgb_led_matrix_driver matrix
+    start_game_text idle_text
+    game_over_text game_over
+    
+    game_fsm my_fsm(.clk(clk), .rst(rst))
+    datapath my_datapath(.clk(clk), .rst(rst))
+    
+    timer game_timer(.clk(clk), .rst(rst))
+    timer_display tdisp(.clk(clk), .rst(rst), .tm_clk(tm_clk_1), .tm_dio(tm_dio_1))
+    
+    score_display score(.clk(clk), .rst(rst), .tm_clk(tm_clk_2), .tm_dio(tm_dio_2))
+    high_score_display high_score(.clk(clk), .rst(rst), .tm_clk(tm_clk_3), .tm_dio(tm_dio_3))
+    
+
+    always {
+
+        // RESET
+        reset_cond.in = ~rst_n
+        rst = reset_cond.out
+
+        usb_tx = usb_rx
+        led = 8h00
+    
+        // BUTTONS
+        btns.btn0 = btn_one
+        btns.btn1 = btn_two
+        btns.btn2 = btn_three
+        btns.btn3 = btn_four
+        
+        start_edge.in = reset_btn.out
+
+        // MATRIX DRIVER
+        matrix.clk = clk
+        matrix.rst = rst
+
+        x_req_reg.d = matrix.col_index
+        y_req_reg.d = matrix.row_index
+        
+
+        x_req = x_req_reg.q
+        y_req = y_req_reg.q
+        
+        idle_text.x_req = x_req_reg.q
+        idle_text.y_req = y_req_reg.q
+        
+        game_over.x_req = x_req_reg.q
+        game_over.y_req = y_req_reg.q
+        
+        
+        // EXPECTED OUTPUT (ONLY feeds FSM combinationally)
+        // FSM will LATCH it internally
+        expectt.shape1_type = store.shape1_type
+        expectt.shape2_type = store.shape2_type
+        expectt.shape1_colour = store.shape1_colour
+        expectt.shape2_colour = store.shape2_colour
+        
+        // RENDERER
+        renderer.x_req = x_req
+        renderer.y_req = y_req
+        
+        renderer.shape_type = store.shape2_type
+        renderer.shape_colour = store.shape2_colour
+
+        // FIXED PRIORITY
+        if (my_fsm.black_screen) {
+            matrix.data = 6b000000
+        }
+        else if (my_fsm.idle_screen) {
+            matrix.data = idle_text.pix
+        }
+        else if (my_fsm.display_shape1){
+            renderer.shape_type = store.shape1_type
+            renderer.shape_colour = store.shape1_colour
+            matrix.data = renderer.pix
+        }
+        else if(my_fsm.game_over){
+            matrix.data = game_over.pix
+        }
+        else {
+            matrix.data = renderer.pix
+        }
+
+        // HUB75 OUTPUTS
+        red_top   = matrix.red0
+        green_top = matrix.green0
+        blue_top  = matrix.blue0
+
+        red_bot   = matrix.red1
+        green_bot = matrix.green1
+        blue_bot  = matrix.blue1
+
+        row_a = matrix.address[0]
+        row_b = matrix.address[1]
+        row_c = matrix.address[2]
+        row_d = matrix.address[3]
+
+        hub_clk = matrix.sclk_out
+        hub_lat = matrix.latch
+        hub_oe  = matrix.blank
+        
+        // SCORE SYSTEM
+        score.score = my_datapath.r0_data[9:0]
+        score.blank = (my_fsm.state_debug == 5d0)
+        
+        // HIGH SCORE SYSTEM
+        high_score.score = my_datapath.r6_data[9:0]
+        high_score.blank = 0
+
+        // TIMER
+        game_timer.start = my_fsm.timer_start
+        game_timer.enable = 1
+        game_timer.load_60 = my_fsm.timer_reset
+        
+        seconds_left = game_timer.seconds_left
+        timer_done = game_timer.timer_done
+        tick_1hz = game_timer.tick_1hz
+
+        tdisp.seconds_left = seconds_left
+
+        // FSM CONNECTIONS
+        my_fsm.start_button = start_edge.out
+        my_fsm.btn_valid = btns.valid
+        my_fsm.btn_answer = btns.answer
+        my_fsm.timer_done = timer_done
+        
+        my_fsm.expect_answer = expectt.answer
+        
+        my_fsm.comparison = my_datapath.comparison
+
+        // DATAPATH
+        my_datapath.ra1 = my_fsm.ra1
+        my_datapath.ra2 = my_fsm.ra2
+        my_datapath.wa = my_fsm.wa
+        my_datapath.we = my_fsm.we
+        my_datapath.alufn = my_fsm.alufn
+        my_datapath.bsel = my_fsm.bsel
+        my_datapath.asel = my_fsm.asel
+        my_datapath.wdsel = my_fsm.wdsel
+        my_datapath.expect_val = my_fsm.expect_out    // need to expose expect.q from FSM
+        my_datapath.btn_val = my_fsm.saved_button_out
+
+        // SHAPE STORE
+        store.store_shape1 = my_fsm.store_shape1
+        store.store_shape2 = my_fsm.store_shape2
+        store.copy_shape2_to_shape1 = my_fsm.copy_shape
+            
+    }
+}

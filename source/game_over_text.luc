@@ -1,0 +1,153 @@
+module game_over_text (
+    input x_req[6],   // 0..63
+    input y_req[4],   // 0..15 from HUB75 driver
+    output pix[6]
+) {
+
+    sig top_on
+    sig bot_on
+
+    sig x_top[6]
+    sig y_top[5]
+    sig x_bot[6]
+    sig y_bot[5]
+
+    always {
+        pix = 6b000000
+        top_on = 0
+        bot_on = 0
+
+        x_top = x_req
+        y_top = c{1b0, y_req}   // 0..15
+
+        x_bot = x_req
+        y_bot = c{1b1, y_req}   // 16..31
+
+        // TOP HALF: "GAME"
+        // start_x = 20, start_y = 4
+        
+        // G : x = 20..24
+        if (x_top >= 6d20 && x_top <= 6d24 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  if (x_top >= 6d21 && x_top <= 6d24) top_on = 1
+                5d5:  if (x_top == 6d20) top_on = 1
+                5d6:  if (x_top == 6d20) top_on = 1
+                5d7:  if (x_top == 6d20 || x_top == 6d22 || x_top == 6d23 || x_top == 6d24) top_on = 1
+                5d8:  if (x_top == 6d20 || x_top == 6d24) top_on = 1
+                5d9:  if (x_top == 6d20 || x_top == 6d24) top_on = 1
+                5d10: if (x_top >= 6d21 && x_top <= 6d24) top_on = 1
+            }
+        }
+
+        // A : x = 26..30
+        if (x_top >= 6d26 && x_top <= 6d30 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  if (x_top >= 6d27 && x_top <= 6d29) top_on = 1
+                5d5:  if (x_top == 6d26 || x_top == 6d30) top_on = 1
+                5d6:  if (x_top == 6d26 || x_top == 6d30) top_on = 1
+                5d7:  top_on = 1
+                5d8:  if (x_top == 6d26 || x_top == 6d30) top_on = 1
+                5d9:  if (x_top == 6d26 || x_top == 6d30) top_on = 1
+                5d10: if (x_top == 6d26 || x_top == 6d30) top_on = 1
+            }
+        }
+
+        // M : x = 32..36
+        if (x_top >= 6d32 && x_top <= 6d36 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  if (x_top == 6d32 || x_top == 6d36) top_on = 1
+                5d5:  if (x_top == 6d32 || x_top == 6d33 || x_top == 6d35 || x_top == 6d36) top_on = 1
+                5d6:  if (x_top == 6d32 || x_top == 6d34 || x_top == 6d36) top_on = 1
+                5d7:  if (x_top == 6d32 || x_top == 6d34 || x_top == 6d36) top_on = 1
+                5d8:  if (x_top == 6d32 || x_top == 6d36) top_on = 1
+                5d9:  if (x_top == 6d32 || x_top == 6d36) top_on = 1
+                5d10: if (x_top == 6d32 || x_top == 6d36) top_on = 1
+            }
+        }
+
+        // E : x = 38..42
+        if (x_top >= 6d38 && x_top <= 6d42 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  top_on = 1
+                5d5:  if (x_top == 6d38) top_on = 1
+                5d6:  if (x_top == 6d38) top_on = 1
+                5d7:  if (x_top >= 6d38 && x_top <= 6d41) top_on = 1
+                5d8:  if (x_top == 6d38) top_on = 1
+                5d9:  if (x_top == 6d38) top_on = 1
+                5d10: top_on = 1
+            }
+        }
+
+        // BOTTOM HALF: "OVER"
+        // start_x = 17, start_y = 20
+
+        // O : x = 17..21
+        if (x_bot >= 6d17 && x_bot <= 6d21 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: if (x_bot >= 6d18 && x_bot <= 6d20) bot_on = 1
+                5d21: if (x_bot == 6d17 || x_bot == 6d21) bot_on = 1
+                5d22: if (x_bot == 6d17 || x_bot == 6d21) bot_on = 1
+                5d23: if (x_bot == 6d17 || x_bot == 6d21) bot_on = 1
+                5d24: if (x_bot == 6d17 || x_bot == 6d21) bot_on = 1
+                5d25: if (x_bot == 6d17 || x_bot == 6d21) bot_on = 1
+                5d26: if (x_bot >= 6d18 && x_bot <= 6d20) bot_on = 1
+            }
+        }
+
+        // V : x = 23..27
+        if (x_bot >= 6d23 && x_bot <= 6d27 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: if (x_bot == 6d23 || x_bot == 6d27) bot_on = 1
+                5d21: if (x_bot == 6d23 || x_bot == 6d27) bot_on = 1
+                5d22: if (x_bot == 6d23 || x_bot == 6d27) bot_on = 1
+                5d23: if (x_bot == 6d23 || x_bot == 6d27) bot_on = 1
+                5d24: if (x_bot == 6d23 || x_bot == 6d27) bot_on = 1
+                5d25: if (x_bot == 6d24 || x_bot == 6d26) bot_on = 1
+                5d26: if (x_bot == 6d25) bot_on = 1
+            }
+        }
+
+        // E : x = 29..33
+        if (x_bot >= 6d29 && x_bot <= 6d33 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: bot_on = 1
+                5d21: if (x_bot == 6d29) bot_on = 1
+                5d22: if (x_bot == 6d29) bot_on = 1
+                5d23: if (x_bot >= 6d29 && x_bot <= 6d32) bot_on = 1
+                5d24: if (x_bot == 6d29) bot_on = 1
+                5d25: if (x_bot == 6d29) bot_on = 1
+                5d26: bot_on = 1
+            }
+        }
+
+        // R : x = 35..39
+        if (x_bot >= 6d35 && x_bot <= 6d39 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: if (x_bot >= 6d35 && x_bot <= 6d38) bot_on = 1
+                5d21: if (x_bot == 6d35 || x_bot == 6d39) bot_on = 1
+                5d22: if (x_bot == 6d35 || x_bot == 6d39) bot_on = 1
+                5d23: if (x_bot >= 6d35 && x_bot <= 6d38) bot_on = 1
+                5d24: if (x_bot == 6d35 || x_bot == 6d37) bot_on = 1
+                5d25: if (x_bot == 6d35 || x_bot == 6d38) bot_on = 1
+                5d26: if (x_bot == 6d35 || x_bot == 6d39) bot_on = 1
+            }
+        }
+
+        // COLOUR OUTPUT
+        // pix = [r_top,g_top,b_top,r_bot,g_bot,b_bot]
+
+        // GAME = red
+        if (top_on) {
+            pix[0] = 1
+            pix[1] = 0
+            pix[2] = 0
+        }
+
+        // OVER = red
+        if (bot_on) {
+            pix[3] = 1
+            pix[4] = 0
+            pix[5] = 0
+        }
+    }
+}

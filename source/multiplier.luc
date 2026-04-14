@@ -1,0 +1,92 @@
+module multiplier (
+    input a[32],
+    input b[32],
+    output mul[32]
+) {
+    
+    fa fa[496]
+    mux2to1 mux[528]  
+    
+    sig current_row_fa_index[$clog2(496)] 
+    sig previous_row_fa_index[$clog2(496)]
+    sig mux_idx[$clog2(600)]
+    
+    always {
+        
+        mux_idx = 0
+        
+        // mul[0] = a[0] & b[0]
+        mux.s[mux_idx] = a[0]
+        mux.data0[mux_idx] = 0
+        mux.data1[mux_idx] = b[0]
+        mul[0] = mux.y[mux_idx]
+        mux_idx = mux_idx + 1
+        
+        repeat (i, 31){ 
+            
+            // fa.a[i] = a[i] & b[1]
+            mux.s[mux_idx] = a[i]
+            mux.data0[mux_idx] = 0
+            mux.data1[mux_idx] = b[1]
+            fa.a[i] = mux.y[mux_idx]
+            mux_idx = mux_idx + 1
+            
+            // fa.b[i] = a[i+1] & b[0]
+            mux.s[mux_idx] = a[i+1]
+            mux.data0[mux_idx] = 0
+            mux.data1[mux_idx] = b[0]
+            fa.b[i] = mux.y[mux_idx]
+            mux_idx = mux_idx + 1
+
+            if (~|(i ^ 0)){
+                fa.cin[i] = 0
+            }
+            else{ 
+                fa.cin[i] = fa.cout[i-1]
+            }
+        }
+        
+        previous_row_fa_index = 0
+        current_row_fa_index = 31 
+        
+        mul[1] = fa.s[previous_row_fa_index]
+        
+        repeat (i, 29, 2){ 
+            
+            repeat (j, 32-i){ 
+                
+                // fa.a[current_row_fa_index+j] = a[j] & b[i]
+                mux.s[mux_idx] = a[j]
+                mux.data0[mux_idx] = 0
+                mux.data1[mux_idx] = b[i]
+                fa.a[current_row_fa_index+j] = mux.y[mux_idx]
+                mux_idx = mux_idx + 1
+                
+                fa.b[current_row_fa_index+j] = fa.s[previous_row_fa_index+1+j]
+                
+                if (~|(j ^ 0)){ 
+                    fa.cin[current_row_fa_index+j] = 0
+                }
+                else{
+                    fa.cin[current_row_fa_index+j] = fa.cout[current_row_fa_index+j-1]
+                }
+            } 
+            
+            previous_row_fa_index = current_row_fa_index
+            current_row_fa_index = current_row_fa_index + 32-i 
+            mul[i] = fa.s[previous_row_fa_index]
+        }
+        
+        
+        // fa.a[495] = a[0] & b[31]
+        mux.s[mux_idx] = a[0]
+        mux.data0[mux_idx] = 0
+        mux.data1[mux_idx] = b[31]
+        fa.a[495] = mux.y[mux_idx]
+        mux_idx = mux_idx + 1
+        
+        fa.b[495] = fa.s[494]
+        fa.cin[495] = 0
+        mul[31] = fa.s[495]
+    }
+}

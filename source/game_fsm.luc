@@ -1,0 +1,247 @@
+module game_fsm (
+    input clk,
+    input rst,
+    
+    input start_button,
+    input btn_valid,
+    input btn_answer[2],
+    input expect_answer[2],
+    
+    input timer_done,
+    input comparison,
+    
+    output alufn[6],
+    output we,
+    output bsel[2],
+    output ra1[3],
+    output ra2[3],
+    output wa[3],
+    output wdsel[2],
+    output add_score,
+    output copy_shape,
+    output store_shape1,
+    output store_shape2,
+    output state_debug[5],
+    output idle_screen,
+    output black_screen,
+    output display_shape1,
+    output game_over,
+    
+    output timer_reset,
+    output timer_start,
+    output saved_button_out[2],
+    output expect_out[2],
+    output asel 
+) {
+
+    enum States {
+        IDLE,
+        DISPLAY_START_SHAPE,
+        FIRST_SHAPE,
+        START_SET_TIMER,
+        DISPLAY_SHAPE2,
+        COMPUTE_EXPECT_ANSWER,
+        WAIT_FOR_INPUT,
+        STORE_SHAPE2_AS_1,
+        BLACK_FRAME,
+        GAMEOVER,
+        CHECK_HIGH_SCORE,
+        BRANCH_HIGH_SCORE,
+        SET_HIGH_SCORE,
+        CONTINUE_HIGH_SCORE,
+        WAIT_SHAPE2_LATCH,
+        CHECK_ANSWER,
+        BRANCH_ANSWER,
+        ADD_SCORE_REG,
+        WAIT_ANSWER_LATCH
+    }
+    
+    dff state[$width(States.IDLE)](.clk(clk), .rst(rst))
+    dff saved_button[2](.clk(clk), .rst(rst))
+    dff expect[2](.clk(clk), .rst(rst))
+    dff black_ctr[20](.clk(clk), .rst(rst))
+    
+    always {
+        state.d = state.q
+        saved_button_out = saved_button.q
+        expect_out = expect.q
+
+        alufn = 6h00
+        we = 0
+        bsel = 2b00
+        asel = 0
+        ra1 = 3h0
+        ra2 = 3h0
+        wa = 3h0
+        wdsel = 2b11
+
+        copy_shape = 0
+        store_shape1 = 0
+        store_shape2 = 0
+        add_score = 0
+
+        state_debug = state.q
+        saved_button.d = saved_button.q
+        expect.d = expect.q
+
+        timer_reset = 0
+        timer_start = 0
+
+        idle_screen = 0
+        black_screen = 0
+        display_shape1 = 0
+        game_over = 0
+
+        black_ctr.d = black_ctr.q
+
+        case (state.q) {
+
+            States.IDLE:
+                idle_screen = 1
+                if (start_button) {
+                    // reset timer
+                    timer_reset = 1
+                    saved_button.d = 0
+                    expect.d = 0
+                    
+
+                    // reset current score in regfile r0
+                    wa = 3h0
+                    we = 1
+                    wdsel = 2b00      // write 0
+
+                    state.d = States.DISPLAY_START_SHAPE
+                }
+
+            States.DISPLAY_START_SHAPE:
+                store_shape1 = 1
+                state.d = States.FIRST_SHAPE
+
+            States.FIRST_SHAPE:
+                display_shape1 = 1
+                if (start_button) {
+                    state.d = States.START_SET_TIMER
+                }
+
+            States.START_SET_TIMER:
+                timer_start = 1
+                state.d = States.DISPLAY_SHAPE2
+
+            States.DISPLAY_SHAPE2:
+                store_shape2 = 1
+                state.d = States.WAIT_SHAPE2_LATCH
+            
+            States.WAIT_SHAPE2_LATCH:
+                state.d = States.COMPUTE_EXPECT_ANSWER
+            
+            States.COMPUTE_EXPECT_ANSWER:
+                expect.d = expect_answer
+                state.d = States.WAIT_FOR_INPUT
+                
+            States.WAIT_FOR_INPUT:
+                if (timer_done) {
+                    state.d = States.GAMEOVER
+                }
+                
+                else if (btn_valid) {
+                    saved_button.d = btn_answer
+                    state.d = States.CHECK_ANSWER
+                }
+
+            States.CHECK_ANSWER:
+                // compare expect vs saved button, write result to r7
+                alufn = 6h33          // equality compare
+                asel = 1              // A = zero-extended expect_out
+                bsel = 2b10           // B = zero-extended saved_button_out / btn_val path
+                wa = 3h7              // store compare result in r7
+                we = 1
+                wdsel = 2b11          // write ALU result
+                state.d = States.BRANCH_ANSWER
+                
+             States.WAIT_ANSWER_LATCH:
+                state.d = States.BRANCH_ANSWER   
+                
+            States.BRANCH_ANSWER:
+                if (comparison) {
+                    state.d = States.ADD_SCORE_REG
+                } else {
+                    state.d = States.STORE_SHAPE2_AS_1
+                }
+            
+            States.ADD_SCORE_REG:
+                // r0 = r0 + 5
+                alufn = 6h00
+                ra1 = 3h0
+                bsel = 2b01      // constant 5
+                wa = 3h0
+                we = 1
+                wdsel = 2b11
+                state.d = States.STORE_SHAPE2_AS_1
+                            
+            States.STORE_SHAPE2_AS_1:
+                copy_shape = 1
+                black_ctr.d = 0
+                state.d = States.BLACK_FRAME
+
+            States.BLACK_FRAME:
+                black_screen = 1
+                black_ctr.d = black_ctr.q + 1
+
+                if (black_ctr.q == 20d1_000_000) {
+                    black_ctr.d = 0
+
+                    if (timer_done) {
+                        state.d = States.GAMEOVER
+                    } else {
+                        state.d = States.DISPLAY_SHAPE2
+                    }
+                }
+
+            States.GAMEOVER:
+                state.d = States.CHECK_HIGH_SCORE
+
+            States.CHECK_HIGH_SCORE:
+                // go to SET_HIGH_SCORE when current_score > high_score
+                // Using Beta-style compare:
+                // 6h35 = CMPLT, so test (r6 < r0)
+                // if true => current score exceeded high score
+                alufn = 6h35
+                ra1 = 3h6            // r6 = high score
+                ra2 = 3h0            // r0 = current score
+                bsel = 2b00          // B = rf.rd2
+                wa = 3h7             // store compare result in r7
+                we = 1
+                wdsel = 2b11         // write ALU result
+                state.d = States.BRANCH_HIGH_SCORE
+
+            States.BRANCH_HIGH_SCORE:
+                if (comparison) {
+                    state.d = States.SET_HIGH_SCORE
+                } else {
+                    state.d = States.CONTINUE_HIGH_SCORE
+                }
+
+            States.SET_HIGH_SCORE:
+                // explicit pass-through copy: r6 = r0 + 0
+                alufn = 6h00
+                ra1 = 3h0            // A = current score
+                bsel = 2b11          // B = 0
+                wa = 3h6             // write high score register
+                we = 1
+                wdsel = 2b11         // write ALU result
+                game_over = 1
+                
+                if (start_button) {
+                    state.d = States.IDLE
+                }
+
+            States.CONTINUE_HIGH_SCORE:
+                game_over = 1
+                if (start_button) {
+                    state.d = States.IDLE
+                }
+        }
+        
+        
+    }
+}

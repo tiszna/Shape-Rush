@@ -1,0 +1,36 @@
+STANDARD(LVCMOS33) { // standard 3.3V IO standard
+    // TM1637 PINOUT
+    pin tm_clk_1 A30
+    pin tm_dio_1 A27
+    
+    pin tm_clk_2 A39
+    pin tm_dio_2 A36
+    
+    pin tm_clk_3 A45
+    pin tm_dio_3 A48
+    
+    // HUB75 PINOUT
+    pin red_top B27
+    pin green_top B30
+    pin blue_top B33
+    pin red_bot B36
+    pin green_bot B39
+    pin blue_bot B42
+    
+    pin row_a B28
+    pin row_b B31
+    pin row_c B34
+    pin row_d B37
+    
+    pin hub_clk B40
+    pin hub_lat B43
+    pin hub_oe B46
+    
+    
+    // BUTTON PINOUT
+    pin btn_one C40
+    pin btn_two C43
+    pin btn_three C46
+    pin btn_four C49
+    pin button_reset C39
+}

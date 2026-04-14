@@ -1,0 +1,167 @@
+module start_game_text (
+    input x_req[6],   // 0..63
+    input y_req[4],   // 0..15 from HUB75 driver
+    output pix[6]
+) {
+
+    sig top_on
+    sig bot_on
+
+    sig x_top[6]
+    sig y_top[5]
+    sig x_bot[6]
+    sig y_bot[5]
+
+    always {
+        pix = 6b000000
+        top_on = 0
+        bot_on = 0
+
+        x_top = x_req
+        y_top = c{1b0, y_req}   // 0..15
+
+        x_bot = x_req
+        y_bot = c{1b1, y_req}   // 16..31
+
+        // TOP HALF: "START"
+        // start_x = 17, start_y = 4
+        // 5x7 font, 1 pixel spacing
+
+        // S : x = 17..21
+        if (x_top >= 6d17 && x_top <= 6d21 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  top_on = 1
+                5d5:  if (x_top == 6d17) top_on = 1
+                5d6:  if (x_top == 6d17) top_on = 1
+                5d7:  top_on = 1
+                5d8:  if (x_top == 6d21) top_on = 1
+                5d9:  if (x_top == 6d21) top_on = 1
+                5d10: top_on = 1
+            }
+        }
+
+        // T : x = 23..27
+        if (x_top >= 6d23 && x_top <= 6d27 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  top_on = 1
+                5d5:  if (x_top == 6d25) top_on = 1
+                5d6:  if (x_top == 6d25) top_on = 1
+                5d7:  if (x_top == 6d25) top_on = 1
+                5d8:  if (x_top == 6d25) top_on = 1
+                5d9:  if (x_top == 6d25) top_on = 1
+                5d10: if (x_top == 6d25) top_on = 1
+            }
+        }
+
+        // A : x = 29..33
+        if (x_top >= 6d29 && x_top <= 6d33 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  if (x_top >= 6d30 && x_top <= 6d32) top_on = 1
+                5d5:  if (x_top == 6d29 || x_top == 6d33) top_on = 1
+                5d6:  if (x_top == 6d29 || x_top == 6d33) top_on = 1
+                5d7:  top_on = 1
+                5d8:  if (x_top == 6d29 || x_top == 6d33) top_on = 1
+                5d9:  if (x_top == 6d29 || x_top == 6d33) top_on = 1
+                5d10: if (x_top == 6d29 || x_top == 6d33) top_on = 1
+            }
+        }
+
+        // R : x = 35..39
+        if (x_top >= 6d35 && x_top <= 6d39 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  if (x_top >= 6d35 && x_top <= 6d38) top_on = 1
+                5d5:  if (x_top == 6d35 || x_top == 6d39) top_on = 1
+                5d6:  if (x_top == 6d35 || x_top == 6d39) top_on = 1
+                5d7:  if (x_top >= 6d35 && x_top <= 6d38) top_on = 1
+                5d8:  if (x_top == 6d35 || x_top == 6d37) top_on = 1
+                5d9:  if (x_top == 6d35 || x_top == 6d38) top_on = 1
+                5d10: if (x_top == 6d35 || x_top == 6d39) top_on = 1
+            }
+        }
+
+        // T : x = 41..45
+        if (x_top >= 6d41 && x_top <= 6d45 && y_top >= 5d4 && y_top <= 5d10) {
+            case (y_top) {
+                5d4:  top_on = 1
+                5d5:  if (x_top == 6d43) top_on = 1
+                5d6:  if (x_top == 6d43) top_on = 1
+                5d7:  if (x_top == 6d43) top_on = 1
+                5d8:  if (x_top == 6d43) top_on = 1
+                5d9:  if (x_top == 6d43) top_on = 1
+                5d10: if (x_top == 6d43) top_on = 1
+            }
+        }
+
+        // BOTTOM HALF: "GAME"
+        // start_x = 20, start_y = 20
+
+        // G : x = 20..24
+        if (x_bot >= 6d20 && x_bot <= 6d24 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: if (x_bot >= 6d21 && x_bot <= 6d24) bot_on = 1
+                5d21: if (x_bot == 6d20) bot_on = 1
+                5d22: if (x_bot == 6d20) bot_on = 1
+                5d23: if (x_bot == 6d20 || x_bot == 6d22 || x_bot == 6d23 || x_bot == 6d24) bot_on = 1
+                5d24: if (x_bot == 6d20 || x_bot == 6d24) bot_on = 1
+                5d25: if (x_bot == 6d20 || x_bot == 6d24) bot_on = 1
+                5d26: if (x_bot >= 6d21 && x_bot <= 6d24) bot_on = 1
+            }
+        }
+
+        // A : x = 26..30
+        if (x_bot >= 6d26 && x_bot <= 6d30 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: if (x_bot >= 6d27 && x_bot <= 6d29) bot_on = 1
+                5d21: if (x_bot == 6d26 || x_bot == 6d30) bot_on = 1
+                5d22: if (x_bot == 6d26 || x_bot == 6d30) bot_on = 1
+                5d23: bot_on = 1
+                5d24: if (x_bot == 6d26 || x_bot == 6d30) bot_on = 1
+                5d25: if (x_bot == 6d26 || x_bot == 6d30) bot_on = 1
+                5d26: if (x_bot == 6d26 || x_bot == 6d30) bot_on = 1
+            }
+        }
+
+        // M : x = 32..36
+        if (x_bot >= 6d32 && x_bot <= 6d36 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: if (x_bot == 6d32 || x_bot == 6d36) bot_on = 1
+                5d21: if (x_bot == 6d32 || x_bot == 6d33 || x_bot == 6d35 || x_bot == 6d36) bot_on = 1
+                5d22: if (x_bot == 6d32 || x_bot == 6d34 || x_bot == 6d36) bot_on = 1
+                5d23: if (x_bot == 6d32 || x_bot == 6d34 || x_bot == 6d36) bot_on = 1
+                5d24: if (x_bot == 6d32 || x_bot == 6d36) bot_on = 1
+                5d25: if (x_bot == 6d32 || x_bot == 6d36) bot_on = 1
+                5d26: if (x_bot == 6d32 || x_bot == 6d36) bot_on = 1
+            }
+        }
+
+        // E : x = 38..42
+        if (x_bot >= 6d38 && x_bot <= 6d42 && y_bot >= 5d20 && y_bot <= 5d26) {
+            case (y_bot) {
+                5d20: bot_on = 1
+                5d21: if (x_bot == 6d38) bot_on = 1
+                5d22: if (x_bot == 6d38) bot_on = 1
+                5d23: if (x_bot >= 6d38 && x_bot <= 6d41) bot_on = 1
+                5d24: if (x_bot == 6d38) bot_on = 1
+                5d25: if (x_bot == 6d38) bot_on = 1
+                5d26: bot_on = 1
+            }
+        }
+
+        // COLOUR OUTPUT
+        // pix = [r_top,g_top,b_top,r_bot,g_bot,b_bot]
+
+        // START = green
+        if (top_on) {
+            pix[0] = 0
+            pix[1] = 1
+            pix[2] = 0
+        }
+
+        // GAME = green
+        if (bot_on) {
+            pix[3] = 0
+            pix[4] = 1
+            pix[5] = 0
+        }
+    }
+}

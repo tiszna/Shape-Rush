@@ -1,0 +1,232 @@
+// NOTE: dig1 8h80 lights up the colon
+
+module tm1637_driver (
+    input clk,
+    input rst,
+
+    input refresh,
+    input display_on,
+    input brightness[3],
+
+    input dig0[8],
+    input dig1[8],
+    input dig2[8],
+    input dig3[8],
+
+    output busy,
+    output ack_error,
+
+    inout tm_clk,
+    inout tm_dio
+) {
+
+    enum State {
+        IDLE, // not in use
+
+        // EXECUTES THE FIRST COMMAND (NO DISPLAY, INTERNAL LOGIC)
+        LOAD_CMD1,
+        START_CMD1,
+        WAIT_CMD1,
+
+        // EXECUTES THE SECOND COMMAND (NO DISPLAY, INTERNAL LOGIC)
+        LOAD_CMD2,
+        START_CMD2,
+        WAIT_CMD2,
+        
+        // SENDS FIRST DIGIT TO TM1637
+        LOAD_D0,
+        START_D0,
+        WAIT_D0,
+        
+        // SENDS 2ND DIGIT TO TM1637
+        LOAD_D1,
+        START_D1,
+        WAIT_D1,
+
+        // SENDS 3RD DIGIT TO TM1637
+        LOAD_D2,
+        START_D2,
+        WAIT_D2,
+
+        // SENDS 4TH DIGIT TO TM1637
+        LOAD_D3,
+        START_D3,
+        WAIT_D3,
+        
+        // CTRL
+        LOAD_CTRL,
+        START_CTRL,
+        WAIT_CTRL,
+
+        DONE
+    }
+
+    dff state[$width(State)](.clk(clk), .rst(rst))    // dff to store the current state of the fsm 
+    dff tx_byte[8](.clk(clk), .rst(rst))
+    dff tx_stop(.clk(clk), .rst(rst))
+    dff busy_r(.clk(clk), .rst(rst))    // dff to store whether the tm1637 is busy or not
+    dff ack_err_r(.clk(clk), .rst(rst))    // does the tm1637 acknowledge the error?
+
+    sig tx_start
+
+    tm1637_byte_tx tx (
+        .clk(clk),
+        .rst(rst),
+        .start(tx_start),
+        .byte_in(tx_byte.q),
+        .send_stop(tx_stop.q),
+        .tm_clk(tm_clk),
+        .tm_dio(tm_dio)
+    )
+
+    always {
+        state.d = state.q
+        tx_byte.d = tx_byte.q
+        tx_stop.d = tx_stop.q
+        busy_r.d = busy_r.q
+        ack_err_r.d = ack_err_r.q
+
+        tx_start = 0
+
+        busy = busy_r.q
+        ack_error = ack_err_r.q
+
+        case (state.q) {
+
+            State.IDLE:
+                busy_r.d = 0
+                if (refresh) {
+                    busy_r.d = 1
+                    ack_err_r.d = 0
+                    state.d = State.LOAD_CMD1
+                }
+
+            State.LOAD_CMD1:
+                tx_byte.d = 8h40
+                tx_stop.d = 1
+                state.d = State.START_CMD1
+
+            State.START_CMD1:
+                tx_start = 1
+                state.d = State.WAIT_CMD1
+
+            State.WAIT_CMD1:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.LOAD_CMD2
+                }
+
+            State.LOAD_CMD2:
+                tx_byte.d = 8hC0
+                tx_stop.d = 0
+                state.d = State.START_CMD2
+
+            State.START_CMD2:
+                tx_start = 1
+                state.d = State.WAIT_CMD2
+
+            State.WAIT_CMD2:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.LOAD_D0
+                }
+
+            State.LOAD_D0:
+                tx_byte.d = dig0
+                tx_stop.d = 0
+                state.d = State.START_D0
+
+            State.START_D0:
+                tx_start = 1
+                state.d = State.WAIT_D0
+
+            State.WAIT_D0:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.LOAD_D1
+                }
+
+            State.LOAD_D1:
+                tx_byte.d = dig1
+                tx_stop.d = 0
+                state.d = State.START_D1
+
+            State.START_D1:
+                tx_start = 1
+                state.d = State.WAIT_D1
+
+            State.WAIT_D1:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.LOAD_D2
+                }
+
+            State.LOAD_D2:
+                tx_byte.d = dig2
+                tx_stop.d = 0
+                state.d = State.START_D2
+
+            State.START_D2:
+                tx_start = 1
+                state.d = State.WAIT_D2
+
+            State.WAIT_D2:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.LOAD_D3
+                }
+
+            State.LOAD_D3:
+                tx_byte.d = dig3
+                tx_stop.d = 1
+                state.d = State.START_D3
+
+            State.START_D3:
+                tx_start = 1
+                state.d = State.WAIT_D3
+
+            State.WAIT_D3:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.LOAD_CTRL
+                }
+
+            State.LOAD_CTRL:
+                if (display_on) {
+                    tx_byte.d = c{5b10001, brightness}
+                } else {
+                    tx_byte.d = 8h80
+                }
+                tx_stop.d = 1
+                state.d = State.START_CTRL
+
+            State.START_CTRL:
+                tx_start = 1
+                state.d = State.WAIT_CTRL
+
+            State.WAIT_CTRL:
+                if (!tx.busy) {
+                    if (!tx.ack_ok) {
+                        ack_err_r.d = 1
+                    }
+                    state.d = State.DONE
+                }
+
+            State.DONE:
+                busy_r.d = 0
+                state.d = State.IDLE
+        }
+    }
+}

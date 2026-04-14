@@ -1,0 +1,33 @@
+module compare (
+    input z,
+    input v,
+    input n,
+    input alufn[6],
+    output cmp
+) {
+   
+    mux4to1 m
+    mux2to1 m2[2]
+   
+    always{
+        m2.data0[0] = v
+        m2.data1[0] = ~v
+        m2.s[0] = n
+        
+        m2.data0[1] = m2.y[0]
+        m2.data1[1] = 1
+        m2.s[1] = z
+        
+        m.data0 = 0
+        m.data1 = z
+        //m.data2 = n ^ v
+        //m.data3 = n ^ v | z
+        m.data2 = m2.y[0]
+        m.data3 = m2.y[1]
+        
+        m.s1 = alufn[2]
+        m.s0 = alufn[1]
+        cmp = m.y
+    }
+    
+}

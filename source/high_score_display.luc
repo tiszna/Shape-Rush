@@ -1,0 +1,182 @@
+module high_score_display (
+    input clk,
+    input rst,
+    input score[32],
+    input blank,
+
+    inout tm_clk,
+    inout tm_dio,
+
+    output busy,
+    output ack_error
+) {
+    sig refresh
+
+    sig seg0[8]
+    sig seg1[8]
+    sig seg2[8]
+    sig seg3[8]
+
+    sig hundreds[4]
+    sig tens[4]
+    sig ones[4]
+
+    seg7_dec d_zero
+    seg7_dec d_one
+    seg7_dec d_two
+    seg7_dec d_three
+
+    tm1637_driver disp(
+        .tm_clk(tm_clk),
+        .tm_dio(tm_dio)
+    )
+
+    .clk(clk) {
+        dff refresh_ctr[20]
+    }
+
+    always {
+        refresh = 0
+        refresh_ctr.d = refresh_ctr.q + 1
+
+        if (rst) {
+            refresh_ctr.d = 0
+        } else if (refresh_ctr.q == 20d999999) {
+            refresh_ctr.d = 0
+            refresh = 1
+        }
+
+        // defaults
+        seg0 = 8h00
+        seg1 = 8h00
+        seg2 = 8h00
+        seg3 = 8h00
+
+        hundreds = 4d0
+        tens = 4d0
+        ones = 4d0
+
+        // 0–999 conversion (NO division)
+        if (score >= 32d900) {
+            hundreds = 4d9
+            tens = (score - 32d900) / 10
+            ones = (score - 32d900) - (tens * 10)
+        } else if (score >= 32d800) {
+            hundreds = 4d8
+            tens = (score - 32d800) / 10
+            ones = (score - 32d800) - (tens * 10)
+        } else if (score >= 32d700) {
+            hundreds = 4d7
+            tens = (score - 32d700) / 10
+            ones = (score - 32d700) - (tens * 10)
+        } else if (score >= 32d600) {
+            hundreds = 4d6
+            tens = (score - 32d600) / 10
+            ones = (score - 32d600) - (tens * 10)
+        } else if (score >= 32d500) {
+            hundreds = 4d5
+            tens = (score - 32d500) / 10
+            ones = (score - 32d500) - (tens * 10)
+        } else if (score >= 32d400) {
+            hundreds = 4d4
+            tens = (score - 32d400) / 10
+            ones = (score - 32d400) - (tens * 10)
+        } else if (score >= 32d300) {
+            hundreds = 4d3
+            tens = (score - 32d300) / 10
+            ones = (score - 32d300) - (tens * 10)
+        } else if (score >= 32d200) {
+            hundreds = 4d2
+            tens = (score - 32d200) / 10
+            ones = (score - 32d200) - (tens * 10)
+        } else if (score >= 32d100) {
+            hundreds = 4d1
+            tens = (score - 32d100) / 10
+            ones = (score - 32d100) - (tens * 10)
+        } else {
+            hundreds = 4d0
+
+            if (score >= 32d90) {
+                tens = 4d9
+                ones = score - 32d90
+            } else if (score >= 32d80) {
+                tens = 4d8
+                ones = score - 32d80
+            } else if (score >= 32d70) {
+                tens = 4d7
+                ones = score - 32d70
+            } else if (score >= 32d60) {
+                tens = 4d6
+                ones = score - 32d60
+            } else if (score >= 32d50) {
+                tens = 4d5
+                ones = score - 32d50
+            } else if (score >= 32d40) {
+                tens = 4d4
+                ones = score - 32d40
+            } else if (score >= 32d30) {
+                tens = 4d3
+                ones = score - 32d30
+            } else if (score >= 32d20) {
+                tens = 4d2
+                ones = score - 32d20
+            } else if (score >= 32d10) {
+                tens = 4d1
+                ones = score - 32d10
+            } else {
+                tens = 4d0
+                ones = score[3:0]
+            }
+        }
+
+        // Display mapping
+        if (blank) {
+            disp.display_on = 1
+        
+            d_zero.value = 4d0
+            d_one.value = 4d0
+            d_two.value = 4d0
+            d_three.value = 4d0
+    
+            seg0 = d_zero.seg
+            seg1 = d_one.seg
+            seg2 = d_two.seg
+            seg3 = d_three.seg
+        }
+        
+        else {
+            disp.display_on = 1
+            seg0 = d_zero.seg
+            seg1 = d_one.seg
+            seg2 = d_two.seg
+            seg3 = d_three.seg
+        }
+
+    
+        d_zero.value = 4d0 // leading zero
+        d_one.value = hundreds
+        d_two.value = tens
+        d_three.value = ones
+
+        d_zero.dp = 0
+        d_one.dp = 0
+        d_two.dp = 0
+        d_three.dp = 0
+
+        
+
+        disp.clk = clk
+        disp.rst = rst
+        disp.refresh = refresh
+        disp.display_on = 1
+        disp.brightness = 3b111
+
+        disp.dig0 = seg0
+        disp.dig1 = seg1
+        disp.dig2 = seg2
+        disp.dig3 = seg3
+
+        busy = disp.busy
+        ack_error = disp.ack_error
+    }
+}

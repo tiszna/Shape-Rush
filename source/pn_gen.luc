@@ -1,0 +1,44 @@
+module pn_gen #(
+    SEED = 6781203480
+)(
+    input clk,
+    input rst,
+    input next,
+    input seed[32],
+    output num[32]
+) {
+
+    .clk(clk) {
+        dff x[32]
+        dff y[32]
+        dff z[32]
+        dff w[32]
+    }
+
+    sig t[32]
+
+    always {
+        // defaults so nothing is partially driven
+        x.d = x.q
+        y.d = y.q
+        z.d = z.q
+        w.d = w.q
+
+        num = w.q
+        t = x.q ^ (x.q << 11)
+
+        if (next) {
+            x.d = y.q
+            y.d = z.q
+            z.d = w.q
+            w.d = w.q ^ (w.q >> 19) ^ t ^ (t >> 8)
+        }
+
+        if (rst) {
+            x.d = 32h89ABCDEF
+            y.d = 32h23456789
+            z.d = 32hABCDEF01
+            w.d = 32h01234567 ^ seed
+        }
+    }
+}
